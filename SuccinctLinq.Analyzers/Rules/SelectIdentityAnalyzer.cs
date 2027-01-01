@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class SelectIdentityAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ103",
+        id: "SLQ1030",
         title: "Select call is redundant",
         messageFormat: "Remove the redundant Select({0}) call",
         category: "Redundancy",

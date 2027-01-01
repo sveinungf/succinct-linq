@@ -28,7 +28,7 @@ Install-Package SuccinctLinq.Analyzers
 
 ## Rules
 
-Every rule is enabled by default and reports as a warning. Note that some rules might not emit any warning if the target framework of the project is below a certain level. For example, rule `SLQ204` requires the target framework to be at least .NET 6, because the suggested `MinBy(...)` replacement was introduced in .NET 6.
+Every rule is enabled by default and reports as a warning. Note that some rules might not emit any warning if the target framework of the project is below a certain level. For example, rule `SLQ2040` requires the target framework to be at least .NET 6, because the suggested `MinBy(...)` replacement was introduced in .NET 6.
 
 ### Redundant `Distinct()` call
 
@@ -36,10 +36,10 @@ This rule suggests removing `Distinct()` calls that are immediately followed by 
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ101 | `Distinct().ToHashSet()` | `ToHashSet()` |
+| SLQ1010 | `Distinct().ToHashSet()` | `ToHashSet()` |
 
 ```diff
-// Example that emits warning SLQ101:
+// Example that emits warning SLQ1010:
 - return items.Distinct().ToHashSet();
 
 // Suggested replacement:
@@ -56,10 +56,10 @@ The rule checks `GroupBy`, `ToDictionary`, and `ToLookup` calls.
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ102 | `ToDictionary(a, x => x)` | `ToDictionary(a)` |
+| SLQ1020 | `ToDictionary(a, x => x)` | `ToDictionary(a)` |
 
 ```diff
-// Example that emits warning SLQ102:
+// Example that emits warning SLQ1020:
 - var byLength = words.GroupBy(x => x.Length, x => x);
 
 // Suggested replacement:
@@ -70,10 +70,10 @@ The rule checks `GroupBy`, `ToDictionary`, and `ToLookup` calls.
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ103 | `items.Select(x => x)` | `items` |
+| SLQ1030 | `items.Select(x => x)` | `items` |
 
 ```diff
-// Example that emits warning SLQ103:
+// Example that emits warning SLQ1030:
 - var nonEmpty = items.Where(x => x.Length > 0).Select(x => x);
 
 // Suggested replacement:
@@ -88,13 +88,13 @@ Target framework: .NET 8+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ104 | `keyValuePairs.ToDictionary(x => x.Key, x => x.Value)` | `keyValuePairs.ToDictionary()` |
-| SLQ105 | `tuples.ToDictionary(x => x.Item1, x => x.Item2)` | `tuples.ToDictionary()` |
+| SLQ1040 | `keyValuePairs.ToDictionary(x => x.Key, x => x.Value)` | `keyValuePairs.ToDictionary()` |
+| SLQ1041 | `tuples.ToDictionary(x => x.Item1, x => x.Item2)` | `tuples.ToDictionary()` |
 
 ```diff
 var tuples = new List<(int Id, string Name)>();
 
-// Example that emits warning SLQ105:
+// Example that emits warning SLQ1041:
 - var dictionary = tuples.ToDictionary(x => x.Id, x => x.Name);
 
 // Suggested replacement:
@@ -110,11 +110,11 @@ Target framework: .NET 9+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ201 | `Select((x, i) => (i, x))` | `Index()` |
+| SLQ2010 | `Select((x, i) => (i, x))` | `Index()` |
 
 
 ```diff
-// Example that emits warning SLQ201:
+// Example that emits warning SLQ2010:
 - var indexed = items.Select((item, index) => (index, item));
 
 // Suggested replacement:
@@ -132,11 +132,11 @@ Target framework: .NET 7+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ202 | `OrderBy(x => x)` | `Order()` |
-| SLQ203 | `OrderByDescending(x => x)` | `OrderDescending()` |
+| SLQ2020 | `OrderBy(x => x)` | `Order()` |
+| SLQ2030 | `OrderByDescending(x => x)` | `OrderDescending()` |
 
 ```diff
-// Example that emits warning SLQ203:
+// Example that emits warning SLQ2030:
 - var sorted = items.OrderByDescending(x => x);
 
 // Suggested replacement:
@@ -152,11 +152,11 @@ Target framework: .NET 6+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ204 | `OrderBy(a).FirstOrDefault()` | `MinBy(a)` |
-| SLQ205 | `OrderByDescending(a).FirstOrDefault()` | `MaxBy(a)` |
+| SLQ2040 | `OrderBy(a).FirstOrDefault()` | `MinBy(a)` |
+| SLQ2050 | `OrderByDescending(a).FirstOrDefault()` | `MaxBy(a)` |
 
 ```diff
-// Example that emits warning SLQ204:
+// Example that emits warning SLQ2040:
 - var shortest = items.OrderBy(x => x.Length).FirstOrDefault();
 
 // Suggested replacement:
@@ -166,8 +166,8 @@ Target framework: .NET 6+
 Note that this applies only to sequences whose elements are nullable types, because on an empty sequence of non-nullable value types the behavior would change: `MinBy`/`MaxBy` throw, while `FirstOrDefault` returns the default value.
 
 The key type must also be a non-nullable value type.
-For SLQ204 because `OrderBy` orders null keys first while `MinBy` ignores them.
-For SLQ205 when a custom comparer is used, because the comparer may rank null keys above non-null keys.
+For SLQ2040 because `OrderBy` orders null keys first while `MinBy` ignores them.
+For SLQ2050 when a custom comparer is used, because the comparer may rank null keys above non-null keys.
 
 ### Use `DistinctBy()` instead of `GroupBy()` with `First()`
 
@@ -177,19 +177,19 @@ Target framework: .NET 6+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ206 | `GroupBy(a).Select(g => g.First())` | `DistinctBy(a)` |
-| SLQ207 | `GroupBy(a, b).Select(g => g.First())` | `DistinctBy(a).Select(b)` |
-| SLQ208 | `GroupBy(a).Select(g => g.First().b)` | `DistinctBy(a).Select(g => g.b)` |
+| SLQ2060 | `GroupBy(a).Select(g => g.First())` | `DistinctBy(a)` |
+| SLQ2061 | `GroupBy(a, b).Select(g => g.First())` | `DistinctBy(a).Select(b)` |
+| SLQ2062 | `GroupBy(a).Select(g => g.First().b)` | `DistinctBy(a).Select(g => g.b)` |
 
 ```diff
-// Example that emits warning SLQ206:
+// Example that emits warning SLQ2060:
 - var unique = elements.GroupBy(x => x.Id).Select(g => g.First());
 
 // Suggested replacement:
 + var unique = elements.DistinctBy(x => x.Id);
 ```
 
-Note that for the case covered by rule SLQ207, the `GroupBy` invokes the element selector (`b` in the table above) for every element.
+Note that for the case covered by rule SLQ2061, the `GroupBy` invokes the element selector (`b` in the table above) for every element.
 However in the suggested `DistinctBy` replacement, the selector is invoked only for the first element of each distinct key.
 If the selector has side effects or can throw, the refactored code may behave differently.
 
@@ -201,12 +201,12 @@ Target framework: .NET 6+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ209 | `GroupBy(a).ToDictionary(g => g.Key, g => g.First())` | `DistinctBy(a).ToDictionary(a)` |
-| SLQ210 | `GroupBy(a, b).ToDictionary(g => g.Key, g => g.First())` | `DistinctBy(a).ToDictionary(a, b)` |
-| SLQ211 | `GroupBy(a).ToDictionary(g => g.Key, g => g.First().m)` | `DistinctBy(a).ToDictionary(a, g => g.m)` |
+| SLQ2090 | `GroupBy(a).ToDictionary(g => g.Key, g => g.First())` | `DistinctBy(a).ToDictionary(a)` |
+| SLQ2091 | `GroupBy(a, b).ToDictionary(g => g.Key, g => g.First())` | `DistinctBy(a).ToDictionary(a, b)` |
+| SLQ2092 | `GroupBy(a).ToDictionary(g => g.Key, g => g.First().m)` | `DistinctBy(a).ToDictionary(a, g => g.m)` |
 
 ```diff
-// Example that emits warning SLQ209:
+// Example that emits warning SLQ2090:
 - var byId = items.GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First());
 
 // Suggested replacement:
@@ -216,7 +216,7 @@ Target framework: .NET 6+
 Note that `GroupBy` evaluates the key selector once per element and the result is cached, while in the suggested replacement the key selector is evaluated twice.
 The key selector must be a pure expression to avoid changing the behavior of the code.
 
-Note that for SLQ210, `GroupBy` invokes the element selector (`b` in the table above) for every element, while in the suggested `DistinctBy` replacement it is invoked only for the first element of each distinct key.
+Note that for SLQ2091, `GroupBy` invokes the element selector (`b` in the table above) for every element, while in the suggested `DistinctBy` replacement it is invoked only for the first element of each distinct key.
 If the selector has side effects, the suggested replacement may behave differently.
 
 ### Use `Distinct()` instead of `DistinctBy(x => x)`
@@ -227,10 +227,10 @@ Target framework: .NET 6+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ212 | `DistinctBy(x => x)` | `Distinct()` |
+| SLQ2120 | `DistinctBy(x => x)` | `Distinct()` |
 
 ```diff
-// Example that emits warning SLQ212:
+// Example that emits warning SLQ2120:
 - var unique = items.DistinctBy(x => x);
 
 // Suggested replacement:
@@ -243,10 +243,10 @@ Target framework: .NET 9+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ213 | `GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())` | `CountBy(x => x.Id).ToDictionary()` |
+| SLQ2130 | `GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())` | `CountBy(x => x.Id).ToDictionary()` |
 
 ```diff
-// Example that emits warning SLQ213:
+// Example that emits warning SLQ2130:
 - var counts = items.GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count());
 
 // Suggested replacement:

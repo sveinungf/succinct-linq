@@ -21,7 +21,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int, string)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.Item1, x => x.Item2)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.Item1, x => x.Item2)|};
                 }
             }
             """;
@@ -42,7 +42,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static List<KeyValuePair<int, string>> MyMethod(IEnumerable<(int, string)> tuples)
                 {
-                    return tuples.Where(x => x.Item1 > 0).{|SLQ105:ToDictionary(x => x.Item1, x => x.Item2)|}.ToList();
+                    return tuples.Where(x => x.Item1 > 0).{|SLQ1041:ToDictionary(x => x.Item1, x => x.Item2)|}.ToList();
                 }
             }
             """;
@@ -68,7 +68,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ105", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1041", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 23, 7, 63)
                 .WithMessage("Simplify to just ToDictionary()"));
 
@@ -88,7 +88,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int, string)> tuples)
                 {
-                    return Enumerable.{|SLQ105:ToDictionary(tuples, x => x.Item1, x => x.Item2)|};
+                    return Enumerable.{|SLQ1041:ToDictionary(tuples, x => x.Item1, x => x.Item2)|};
                 }
             }
             """;
@@ -109,7 +109,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int, string)> tuples)
                 {
-                    return System.Linq.Enumerable.{|SLQ105:ToDictionary(tuples, x => x.Item1, x => x.Item2)|};
+                    return System.Linq.Enumerable.{|SLQ1041:ToDictionary(tuples, x => x.Item1, x => x.Item2)|};
                 }
             }
             """;
@@ -130,7 +130,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int, string)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(elementSelector: x => x.Item2, keySelector: x => x.Item1)|};
+                    return tuples.{|SLQ1041:ToDictionary(elementSelector: x => x.Item2, keySelector: x => x.Item1)|};
                 }
             }
             """;
@@ -151,7 +151,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int Key, string Value)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.Item1, x => x.Item2)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.Item1, x => x.Item2)|};
                 }
             }
             """;
@@ -172,7 +172,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int Key, string Value)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.Key, x => x.Value)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.Key, x => x.Value)|};
                 }
             }
             """;
@@ -193,7 +193,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int Key, string Value)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.Item1, x => x.Value)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.Item1, x => x.Value)|};
                 }
             }
             """;
@@ -214,7 +214,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int Key, string Value)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(((int Value, string Key) x) => x.Value, ((int Value, string Key) x) => x.Key)|};
+                    return tuples.{|SLQ1041:ToDictionary(((int Value, string Key) x) => x.Value, ((int Value, string Key) x) => x.Key)|};
                 }
             }
             """;
@@ -235,7 +235,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int Item, string Name)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.Item, x => x.Name)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.Item, x => x.Name)|};
                 }
             }
             """;
@@ -277,7 +277,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<(int A, int B)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.A, x => x.B)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.A, x => x.B)|};
                 }
             }
             """;
@@ -319,7 +319,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<TKey, TValue> MyMethod<TKey, TValue>(IEnumerable<(TKey, TValue)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.Item1, x => x.Item2)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.Item1, x => x.Item2)|};
                 }
             }
             """;
@@ -342,8 +342,8 @@ public class ToDictionaryValueTupleAnalyzerTests
                     IEnumerable<(int, string)> first,
                     IEnumerable<(string, int)> second)
                 {
-                    var dictionary1 = first.{|SLQ105:ToDictionary(x => x.Item1, x => x.Item2)|};
-                    var dictionary2 = second.{|SLQ105:ToDictionary(x => x.Item1, x => x.Item2)|};
+                    var dictionary1 = first.{|SLQ1041:ToDictionary(x => x.Item1, x => x.Item2)|};
+                    var dictionary2 = second.{|SLQ1041:ToDictionary(x => x.Item1, x => x.Item2)|};
                     return (dictionary1, dictionary2);
                 }
             }
@@ -365,7 +365,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int, string)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => { return x.Item1; }, x => { return x.Item2; })|};
+                    return tuples.{|SLQ1041:ToDictionary(x => { return x.Item1; }, x => { return x.Item2; })|};
                 }
             }
             """;
@@ -434,7 +434,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string?> MyMethod(IEnumerable<(int, string?)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.Item1, x => x.Item2)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.Item1, x => x.Item2)|};
                 }
             }
             """;
@@ -524,7 +524,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<string, int> MyMethod(IEnumerable<(string, int)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.Item1, x => x.Item2, StringComparer.Ordinal)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.Item1, x => x.Item2, StringComparer.Ordinal)|};
                 }
             }
             """;
@@ -550,7 +550,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ105", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1041", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 23, 7, 87)
                 .WithMessage("Simplify to just ToDictionary(StringComparer.Ordinal)"));
 
@@ -575,7 +575,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ105", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1041", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 23, 7, 69)
                 .WithMessage("Simplify to just ToDictionary()"));
 
@@ -842,7 +842,7 @@ public class ToDictionaryValueTupleAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<(int, string)> tuples)
                 {
-                    return tuples.{|SLQ105:ToDictionary(x => x.Item1, x => x.Item2)|};
+                    return tuples.{|SLQ1041:ToDictionary(x => x.Item1, x => x.Item2)|};
                 }
             }
             """;

@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class GroupBySelectFirstMemberAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ208",
+        id: "SLQ2062",
         title: "GroupBy followed by Select of a member of First can be simplified",
         messageFormat: "Use DistinctBy({0}{1}).Select({2}) instead",
         category: "Simplification",

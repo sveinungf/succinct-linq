@@ -21,7 +21,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToDictionary(x => x.Length, x => x)|};
+                    return items.{|SLQ1020:ToDictionary(x => x.Length, x => x)|};
                 }
             }
             """;
@@ -42,7 +42,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.Where(x => x.Length > 0).{|SLQ102:ToDictionary(x => x.Length, x => x)|};
+                    return items.Where(x => x.Length > 0).{|SLQ1020:ToDictionary(x => x.Length, x => x)|};
                 }
             }
             """;
@@ -63,7 +63,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToDictionary(x => x.Length, x => x, EqualityComparer<int>.Default)|};
+                    return items.{|SLQ1020:ToDictionary(x => x.Length, x => x, EqualityComparer<int>.Default)|};
                 }
             }
             """;
@@ -84,7 +84,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ102:ToDictionary(items, x => x.Length, x => x)|};
+                    return Enumerable.{|SLQ1020:ToDictionary(items, x => x.Length, x => x)|};
                 }
             }
             """;
@@ -105,7 +105,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ102:ToDictionary(keySelector: x => x.Length, elementSelector: x => x, source: items)|};
+                    return Enumerable.{|SLQ1020:ToDictionary(keySelector: x => x.Length, elementSelector: x => x, source: items)|};
                 }
             }
             """;
@@ -126,7 +126,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToDictionary(elementSelector: x => x, keySelector: x => x.Length)|};
+                    return items.{|SLQ1020:ToDictionary(elementSelector: x => x, keySelector: x => x.Length)|};
                 }
             }
             """;
@@ -147,7 +147,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToDictionary(keySelector: x => x.Length, comparer: EqualityComparer<int>.Default, elementSelector: x => x)|};
+                    return items.{|SLQ1020:ToDictionary(keySelector: x => x.Length, comparer: EqualityComparer<int>.Default, elementSelector: x => x)|};
                 }
             }
             """;
@@ -168,7 +168,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ102:ToDictionary(items, x => x.Length, x => x)|};
+                    return System.Linq.Enumerable.{|SLQ1020:ToDictionary(items, x => x.Length, x => x)|};
                 }
             }
             """;
@@ -189,7 +189,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToDictionary(x => x.Length, x => (string)x)|};
+                    return items.{|SLQ1020:ToDictionary(x => x.Length, x => (string)x)|};
                 }
             }
             """;
@@ -233,7 +233,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string?> MyMethod(IEnumerable<string?> items)
                 {
-                    return items.{|SLQ102:ToDictionary(x => x!.Length, x => x)|};
+                    return items.{|SLQ1020:ToDictionary(x => x!.Length, x => x)|};
                 }
             }
             """;
@@ -277,7 +277,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<string, T> MyMethod<T>(IEnumerable<T> items)
                 {
-                    return items.{|SLQ102:ToDictionary(x => x.ToString(), x => x)|};
+                    return items.{|SLQ1020:ToDictionary(x => x.ToString(), x => x)|};
                 }
             }
             """;
@@ -299,8 +299,8 @@ public class IdentityElementSelectorAnalyzerTests
                 public static (Dictionary<int, string> Words, Dictionary<string, int> Numbers) MyMethod(
                     IEnumerable<string> words, IEnumerable<int> numbers)
                 {
-                    var dictionary = words.{|SLQ102:ToDictionary(x => x.Length, x => x)|};
-                    var other = numbers.{|SLQ102:ToDictionary(x => x.ToString(), x => x)|};
+                    var dictionary = words.{|SLQ1020:ToDictionary(x => x.Length, x => x)|};
+                    var other = numbers.{|SLQ1020:ToDictionary(x => x.ToString(), x => x)|};
                     return (dictionary, other);
                 }
             }
@@ -322,7 +322,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToDictionary(x => x.Length, x => { return x; })|};
+                    return items.{|SLQ1020:ToDictionary(x => x.Length, x => { return x; })|};
                 }
             }
             """;
@@ -348,7 +348,7 @@ public class IdentityElementSelectorAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ102", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1020", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 57)
                 .WithMessage("Remove the redundant \"x => x\" selector"));
 
@@ -510,7 +510,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static ILookup<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToLookup(x => x.Length, x => x)|};
+                    return items.{|SLQ1020:ToLookup(x => x.Length, x => x)|};
                 }
             }
             """;
@@ -531,7 +531,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static ILookup<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.Where(x => x.Length > 0).{|SLQ102:ToLookup(x => x.Length, x => x)|};
+                    return items.Where(x => x.Length > 0).{|SLQ1020:ToLookup(x => x.Length, x => x)|};
                 }
             }
             """;
@@ -552,7 +552,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static ILookup<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToLookup(x => x.Length, x => x, EqualityComparer<int>.Default)|};
+                    return items.{|SLQ1020:ToLookup(x => x.Length, x => x, EqualityComparer<int>.Default)|};
                 }
             }
             """;
@@ -573,7 +573,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static ILookup<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ102:ToLookup(items, x => x.Length, x => x)|};
+                    return Enumerable.{|SLQ1020:ToLookup(items, x => x.Length, x => x)|};
                 }
             }
             """;
@@ -594,7 +594,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static ILookup<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToLookup(elementSelector: x => x, keySelector: x => x.Length)|};
+                    return items.{|SLQ1020:ToLookup(elementSelector: x => x, keySelector: x => x.Length)|};
                 }
             }
             """;
@@ -615,7 +615,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static ILookup<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToLookup(x => x.Length, x => (string)x)|};
+                    return items.{|SLQ1020:ToLookup(x => x.Length, x => (string)x)|};
                 }
             }
             """;
@@ -638,7 +638,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static ILookup<int, string?> MyMethod(IEnumerable<string?> items)
                 {
-                    return items.{|SLQ102:ToLookup(x => x!.Length, x => x)|};
+                    return items.{|SLQ1020:ToLookup(x => x!.Length, x => x)|};
                 }
             }
             """;
@@ -682,7 +682,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static ILookup<int, string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:ToLookup(x => x.Length, x => { return x; })|};
+                    return items.{|SLQ1020:ToLookup(x => x.Length, x => { return x; })|};
                 }
             }
             """;
@@ -766,7 +766,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static IEnumerable<IGrouping<int, string>> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:GroupBy(x => x.Length, x => x)|};
+                    return items.{|SLQ1020:GroupBy(x => x.Length, x => x)|};
                 }
             }
             """;
@@ -787,7 +787,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static IEnumerable<IGrouping<int, string>> MyMethod(IEnumerable<string> items)
                 {
-                    return items.Where(x => x.Length > 0).{|SLQ102:GroupBy(x => x.Length, x => x)|};
+                    return items.Where(x => x.Length > 0).{|SLQ1020:GroupBy(x => x.Length, x => x)|};
                 }
             }
             """;
@@ -808,7 +808,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static IEnumerable<IGrouping<int, string>> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:GroupBy(x => x.Length, x => x, EqualityComparer<int>.Default)|};
+                    return items.{|SLQ1020:GroupBy(x => x.Length, x => x, EqualityComparer<int>.Default)|};
                 }
             }
             """;
@@ -829,7 +829,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static IEnumerable<IGrouping<int, string>> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ102:GroupBy(items, x => x.Length, x => x)|};
+                    return Enumerable.{|SLQ1020:GroupBy(items, x => x.Length, x => x)|};
                 }
             }
             """;
@@ -850,7 +850,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static IEnumerable<IGrouping<int, string>> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:GroupBy(elementSelector: x => x, keySelector: x => x.Length)|};
+                    return items.{|SLQ1020:GroupBy(elementSelector: x => x, keySelector: x => x.Length)|};
                 }
             }
             """;
@@ -871,7 +871,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static IEnumerable<IGrouping<int, string>> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:GroupBy(x => x.Length, x => (string)x)|};
+                    return items.{|SLQ1020:GroupBy(x => x.Length, x => (string)x)|};
                 }
             }
             """;
@@ -894,7 +894,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static IEnumerable<IGrouping<int, string?>> MyMethod(IEnumerable<string?> items)
                 {
-                    return items.{|SLQ102:GroupBy(x => x!.Length, x => x)|};
+                    return items.{|SLQ1020:GroupBy(x => x!.Length, x => x)|};
                 }
             }
             """;
@@ -938,7 +938,7 @@ public class IdentityElementSelectorAnalyzerTests
             {
                 public static IEnumerable<IGrouping<int, string>> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ102:GroupBy(x => x.Length, x => { return x; })|};
+                    return items.{|SLQ1020:GroupBy(x => x.Length, x => { return x; })|};
                 }
             }
             """;

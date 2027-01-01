@@ -21,7 +21,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ101:Distinct()|}.ToHashSet();
+                    return items.{|SLQ1010:Distinct()|}.ToHashSet();
                 }
             }
             """;
@@ -63,7 +63,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<int> MyMethod(IEnumerable<string> items)
                 {
-                    return items.Select(x => x.Length).{|SLQ101:Distinct()|}.ToHashSet();
+                    return items.Select(x => x.Length).{|SLQ1010:Distinct()|}.ToHashSet();
                 }
             }
             """;
@@ -168,7 +168,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ101:Distinct(items)|}.ToHashSet();
+                    return Enumerable.{|SLQ1010:Distinct(items)|}.ToHashSet();
                 }
             }
             """;
@@ -189,7 +189,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ101:Distinct(items)|}.ToHashSet();
+                    return System.Linq.Enumerable.{|SLQ1010:Distinct(items)|}.ToHashSet();
                 }
             }
             """;
@@ -210,7 +210,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.ToHashSet(Enumerable.{|SLQ101:Distinct(items)|});
+                    return Enumerable.ToHashSet(Enumerable.{|SLQ1010:Distinct(items)|});
                 }
             }
             """;
@@ -231,7 +231,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ101:Distinct(comparer: null, source: items)|}.ToHashSet();
+                    return Enumerable.{|SLQ1010:Distinct(comparer: null, source: items)|}.ToHashSet();
                 }
             }
             """;
@@ -252,7 +252,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.ToHashSet(comparer: null, source: Enumerable.{|SLQ101:Distinct(items)|});
+                    return Enumerable.ToHashSet(comparer: null, source: Enumerable.{|SLQ1010:Distinct(items)|});
                 }
             }
             """;
@@ -273,7 +273,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ101:Distinct(comparer: StringComparer.OrdinalIgnoreCase, source: items)|}.ToHashSet(StringComparer.OrdinalIgnoreCase);
+                    return Enumerable.{|SLQ1010:Distinct(comparer: StringComparer.OrdinalIgnoreCase, source: items)|}.ToHashSet(StringComparer.OrdinalIgnoreCase);
                 }
             }
             """;
@@ -294,7 +294,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ101:Distinct(comparer: null)|}.ToHashSet();
+                    return items.{|SLQ1010:Distinct(comparer: null)|}.ToHashSet();
                 }
             }
             """;
@@ -316,8 +316,8 @@ public class DistinctToHashSetAnalyzerTests
                 public static (HashSet<int> Numbers, HashSet<string> Words) MyMethod(
                     IEnumerable<int> numbers, IEnumerable<string> words)
                 {
-                    var distinctNumbers = numbers.{|SLQ101:Distinct()|}.ToHashSet();
-                    var distinctWords = words.{|SLQ101:Distinct()|}.ToHashSet();
+                    var distinctNumbers = numbers.{|SLQ1010:Distinct()|}.ToHashSet();
+                    var distinctWords = words.{|SLQ1010:Distinct()|}.ToHashSet();
                     return (distinctNumbers, distinctWords);
                 }
             }
@@ -339,7 +339,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ101:Distinct()|}.ToHashSet().{|SLQ101:Distinct()|}.ToHashSet();
+                    return items.{|SLQ1010:Distinct()|}.ToHashSet().{|SLQ1010:Distinct()|}.ToHashSet();
                 }
             }
             """;
@@ -404,7 +404,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ101:Distinct(StringComparer.OrdinalIgnoreCase)|}.ToHashSet(StringComparer.OrdinalIgnoreCase);
+                    return items.{|SLQ1010:Distinct(StringComparer.OrdinalIgnoreCase)|}.ToHashSet(StringComparer.OrdinalIgnoreCase);
                 }
             }
             """;
@@ -698,7 +698,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ101:Distinct(null)|}.ToHashSet(null);
+                    return items.{|SLQ1010:Distinct(null)|}.ToHashSet(null);
                 }
             }
             """;
@@ -719,7 +719,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ101:Distinct(default)|}.ToHashSet(default);
+                    return items.{|SLQ1010:Distinct(default)|}.ToHashSet(default);
                 }
             }
             """;
@@ -767,7 +767,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    var distinctItems = items.{|SLQ101:Distinct()|};
+                    var distinctItems = items.{|SLQ1010:Distinct()|};
                     return distinctItems.ToHashSet();
                 }
             }
@@ -789,7 +789,7 @@ public class DistinctToHashSetAnalyzerTests
             {
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
-                    var distinctItems = items.{|SLQ101:Distinct()|};
+                    var distinctItems = items.{|SLQ1010:Distinct()|};
                     return Enumerable.ToHashSet(distinctItems);
                 }
             }
@@ -835,7 +835,7 @@ public class DistinctToHashSetAnalyzerTests
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
                     IEnumerable<string> d = items;
-                    d = items.{|SLQ101:Distinct()|};
+                    d = items.{|SLQ1010:Distinct()|};
                     return d.ToHashSet();
                 }
             }
@@ -858,7 +858,7 @@ public class DistinctToHashSetAnalyzerTests
                 public static HashSet<string> MyMethod(IEnumerable<string> items)
                 {
                     IEnumerable<string> d;
-                    d = items.{|SLQ101:Distinct()|};
+                    d = items.{|SLQ1010:Distinct()|};
                     return d.ToHashSet();
                 }
             }
@@ -1105,7 +1105,7 @@ public class DistinctToHashSetAnalyzerTests
                     IEnumerable<string> d = items;
                     if (condition)
                     {
-                        d = items.{|SLQ101:Distinct()|};
+                        d = items.{|SLQ1010:Distinct()|};
                         d.ToHashSet();
                     }
                 }
@@ -1219,7 +1219,7 @@ public class DistinctToHashSetAnalyzerTests
                     try
                     {
                         IEnumerable<string> d = items;
-                        d = items.{|SLQ101:Distinct()|};
+                        d = items.{|SLQ1010:Distinct()|};
                         d.ToHashSet();
                     }
                     catch
@@ -1279,7 +1279,7 @@ public class DistinctToHashSetAnalyzerTests
                     {
                         case 1:
                             IEnumerable<string> d = items;
-                            d = items.{|SLQ101:Distinct()|};
+                            d = items.{|SLQ1010:Distinct()|};
                             d.ToHashSet();
                             break;
                     }
@@ -1475,7 +1475,7 @@ public class DistinctToHashSetAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ101", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1010", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 64)
                 .WithMessage("Remove the redundant Distinct(StringComparer.OrdinalIgnoreCase) call"));
 
@@ -1500,7 +1500,7 @@ public class DistinctToHashSetAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ101", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1010", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 32)
                 .WithMessage("Remove the redundant Distinct() call"));
 

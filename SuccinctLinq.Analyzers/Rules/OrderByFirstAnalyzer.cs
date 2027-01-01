@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class OrderByFirstAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ204",
+        id: "SLQ2040",
         title: "OrderBy followed by FirstOrDefault can be simplified",
         messageFormat: "Use MinBy({0}{1}) instead",
         category: "Simplification",

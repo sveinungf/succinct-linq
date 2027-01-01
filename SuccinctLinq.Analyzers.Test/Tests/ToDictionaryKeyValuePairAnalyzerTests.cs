@@ -21,7 +21,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<KeyValuePair<int, string>> pairs)
                 {
-                    return pairs.{|SLQ104:ToDictionary(x => x.Key, x => x.Value)|};
+                    return pairs.{|SLQ1040:ToDictionary(x => x.Key, x => x.Value)|};
                 }
             }
             """;
@@ -42,7 +42,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static List<KeyValuePair<int, string>> MyMethod(IEnumerable<KeyValuePair<int, string>> pairs)
                 {
-                    return pairs.Where(x => x.Key > 0).{|SLQ104:ToDictionary(x => x.Key, x => x.Value)|}.ToList();
+                    return pairs.Where(x => x.Key > 0).{|SLQ1040:ToDictionary(x => x.Key, x => x.Value)|}.ToList();
                 }
             }
             """;
@@ -68,7 +68,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ104", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1040", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 60)
                 .WithMessage("Simplify to just ToDictionary()"));
 
@@ -88,7 +88,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<KeyValuePair<int, string>> pairs)
                 {
-                    return Enumerable.{|SLQ104:ToDictionary(pairs, x => x.Key, x => x.Value)|};
+                    return Enumerable.{|SLQ1040:ToDictionary(pairs, x => x.Key, x => x.Value)|};
                 }
             }
             """;
@@ -109,7 +109,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<KeyValuePair<int, string>> pairs)
                 {
-                    return System.Linq.Enumerable.{|SLQ104:ToDictionary(pairs, x => x.Key, x => x.Value)|};
+                    return System.Linq.Enumerable.{|SLQ1040:ToDictionary(pairs, x => x.Key, x => x.Value)|};
                 }
             }
             """;
@@ -130,7 +130,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<KeyValuePair<int, string>> pairs)
                 {
-                    return pairs.{|SLQ104:ToDictionary(elementSelector: x => x.Value, keySelector: x => x.Key)|};
+                    return pairs.{|SLQ1040:ToDictionary(elementSelector: x => x.Value, keySelector: x => x.Key)|};
                 }
             }
             """;
@@ -151,7 +151,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static Dictionary<TKey, TValue> MyMethod<TKey, TValue>(IEnumerable<KeyValuePair<TKey, TValue>> pairs)
                 {
-                    return pairs.{|SLQ104:ToDictionary(x => x.Key, x => x.Value)|};
+                    return pairs.{|SLQ1040:ToDictionary(x => x.Key, x => x.Value)|};
                 }
             }
             """;
@@ -174,8 +174,8 @@ public class ToDictionaryKeyValuePairAnalyzerTests
                     IEnumerable<KeyValuePair<int, string>> first,
                     IEnumerable<KeyValuePair<string, int>> second)
                 {
-                    var dictionary1 = first.{|SLQ104:ToDictionary(x => x.Key, x => x.Value)|};
-                    var dictionary2 = second.{|SLQ104:ToDictionary(x => x.Key, x => x.Value)|};
+                    var dictionary1 = first.{|SLQ1040:ToDictionary(x => x.Key, x => x.Value)|};
+                    var dictionary2 = second.{|SLQ1040:ToDictionary(x => x.Key, x => x.Value)|};
                     return (dictionary1, dictionary2);
                 }
             }
@@ -197,7 +197,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<KeyValuePair<int, string>> pairs)
                 {
-                    return pairs.{|SLQ104:ToDictionary(x => { return x.Key; }, x => { return x.Value; })|};
+                    return pairs.{|SLQ1040:ToDictionary(x => { return x.Key; }, x => { return x.Value; })|};
                 }
             }
             """;
@@ -266,7 +266,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static Dictionary<int, string?> MyMethod(IEnumerable<KeyValuePair<int, string?>> pairs)
                 {
-                    return pairs.{|SLQ104:ToDictionary(x => x.Key, x => x.Value)|};
+                    return pairs.{|SLQ1040:ToDictionary(x => x.Key, x => x.Value)|};
                 }
             }
             """;
@@ -356,7 +356,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static Dictionary<string, int> MyMethod(IEnumerable<KeyValuePair<string, int>> pairs)
                 {
-                    return pairs.{|SLQ104:ToDictionary(x => x.Key, x => x.Value, StringComparer.Ordinal)|};
+                    return pairs.{|SLQ1040:ToDictionary(x => x.Key, x => x.Value, StringComparer.Ordinal)|};
                 }
             }
             """;
@@ -382,7 +382,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ104", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1040", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 84)
                 .WithMessage("Simplify to just ToDictionary(StringComparer.Ordinal)"));
 
@@ -407,7 +407,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ104", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1040", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 66)
                 .WithMessage("Simplify to just ToDictionary()"));
 
@@ -632,7 +632,7 @@ public class ToDictionaryKeyValuePairAnalyzerTests
             {
                 public static Dictionary<int, string> MyMethod(IEnumerable<KeyValuePair<int, string>> pairs)
                 {
-                    return pairs.{|SLQ104:ToDictionary(x => x.Key, x => x.Value)|};
+                    return pairs.{|SLQ1040:ToDictionary(x => x.Key, x => x.Value)|};
                 }
             }
             """;

@@ -21,7 +21,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ202:OrderBy(x => x)|};
+                    return items.{|SLQ2020:OrderBy(x => x)|};
                 }
             }
             """;
@@ -42,7 +42,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<string> items)
                 {
-                    return items.Where(x => x.Length > 0).{|SLQ202:OrderBy(x => x)|}.Select(x => x.Length);
+                    return items.Where(x => x.Length > 0).{|SLQ2020:OrderBy(x => x)|}.Select(x => x.Length);
                 }
             }
             """;
@@ -63,7 +63,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ202:OrderBy(x => x, StringComparer.Ordinal)|};
+                    return items.{|SLQ2020:OrderBy(x => x, StringComparer.Ordinal)|};
                 }
             }
             """;
@@ -89,7 +89,7 @@ public class OrderByIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ202", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2020", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 61)
                 .WithMessage("Use Order(StringComparer.Ordinal) instead"));
 
@@ -114,7 +114,7 @@ public class OrderByIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ202", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2020", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 37)
                 .WithMessage("Use Order() instead"));
 
@@ -139,7 +139,7 @@ public class OrderByIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ202", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2020", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 43)
                 .WithMessage("Use Order() instead"));
 
@@ -159,7 +159,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ202:OrderBy(items, x => x)|};
+                    return Enumerable.{|SLQ2020:OrderBy(items, x => x)|};
                 }
             }
             """;
@@ -180,7 +180,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ202:OrderBy(keySelector: x => x, source: items)|};
+                    return Enumerable.{|SLQ2020:OrderBy(keySelector: x => x, source: items)|};
                 }
             }
             """;
@@ -201,7 +201,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ202:OrderBy(comparer: StringComparer.Ordinal, keySelector: x => x)|};
+                    return items.{|SLQ2020:OrderBy(comparer: StringComparer.Ordinal, keySelector: x => x)|};
                 }
             }
             """;
@@ -222,7 +222,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ202:OrderBy(items, x => x)|};
+                    return System.Linq.Enumerable.{|SLQ2020:OrderBy(items, x => x)|};
                 }
             }
             """;
@@ -243,7 +243,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ202:OrderBy(x => (string)x)|};
+                    return items.{|SLQ2020:OrderBy(x => (string)x)|};
                 }
             }
             """;
@@ -285,7 +285,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<T> MyMethod<T>(IEnumerable<T> items)
                 {
-                    return items.{|SLQ202:OrderBy(x => x)|};
+                    return items.{|SLQ2020:OrderBy(x => x)|};
                 }
             }
             """;
@@ -307,8 +307,8 @@ public class OrderByIdentityAnalyzerTests
                 public static (IOrderedEnumerable<string> Words, IOrderedEnumerable<int> Numbers) MyMethod(
                     IEnumerable<string> words, IEnumerable<int> numbers)
                 {
-                    var orderedWords = words.{|SLQ202:OrderBy(x => x)|};
-                    var orderedNumbers = numbers.{|SLQ202:OrderBy(x => x)|};
+                    var orderedWords = words.{|SLQ2020:OrderBy(x => x)|};
+                    var orderedNumbers = numbers.{|SLQ2020:OrderBy(x => x)|};
                     return (orderedWords, orderedNumbers);
                 }
             }
@@ -374,7 +374,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<int?> MyMethod(IEnumerable<int?> items)
                 {
-                    return items.{|SLQ202:OrderBy(x => x!)|};
+                    return items.{|SLQ2020:OrderBy(x => x!)|};
                 }
             }
             """;
@@ -397,7 +397,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string?> MyMethod(IEnumerable<string?> items)
                 {
-                    return items.{|SLQ202:OrderBy(x => x!)|};
+                    return items.{|SLQ2020:OrderBy(x => x!)|};
                 }
             }
             """;
@@ -420,7 +420,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<int?> MyMethod(IEnumerable<int?> items)
                 {
-                    return items.{|SLQ202:OrderBy(x => x)|};
+                    return items.{|SLQ2020:OrderBy(x => x)|};
                 }
             }
             """;
@@ -487,7 +487,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ202:OrderBy(x => { return x; })|};
+                    return items.{|SLQ2020:OrderBy(x => { return x; })|};
                 }
             }
             """;
@@ -673,7 +673,7 @@ public class OrderByIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ202:OrderBy(x => x)|};
+                    return items.{|SLQ2020:OrderBy(x => x)|};
                 }
             }
             """;

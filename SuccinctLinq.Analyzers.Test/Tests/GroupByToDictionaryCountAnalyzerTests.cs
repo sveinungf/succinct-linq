@@ -26,7 +26,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ213:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
+                    return items.{|SLQ2130:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
                 }
             }
             """;
@@ -52,7 +52,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             {
                 public static List<KeyValuePair<int, int>> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.Where(x => x.Id > 0).{|SLQ213:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())|}.ToList();
+                    return items.Where(x => x.Id > 0).{|SLQ2130:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())|}.ToList();
                 }
             }
             """;
@@ -78,7 +78,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ213:GroupBy(x => x.Id, EqualityComparer<int>.Default).ToDictionary(g => g.Key, g => g.Count())|};
+                    return items.{|SLQ2130:GroupBy(x => x.Id, EqualityComparer<int>.Default).ToDictionary(g => g.Key, g => g.Count())|};
                 }
             }
             """;
@@ -109,7 +109,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ213", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2130", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 12, 112)
                 .WithMessage("Use CountBy(x => x.Id, EqualityComparer<int>.Default).ToDictionary() instead"));
 
@@ -139,7 +139,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ213", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2130", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 12, 81)
                 .WithMessage("Use CountBy(x => x.Id).ToDictionary() instead"));
 
@@ -169,7 +169,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ213", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2130", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 12, 87)
                 .WithMessage("Use CountBy(x => x.Id).ToDictionary() instead"));
 
@@ -194,7 +194,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ213:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count(), EqualityComparer<int>.Default)|};
+                    return items.{|SLQ2130:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count(), EqualityComparer<int>.Default)|};
                 }
             }
             """;
@@ -225,7 +225,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ213", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2130", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 12, 112)
                 .WithMessage("Use CountBy(x => x.Id).ToDictionary(EqualityComparer<int>.Default) instead"));
 
@@ -250,7 +250,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return Enumerable.{|SLQ213:GroupBy(items, x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
+                    return Enumerable.{|SLQ2130:GroupBy(items, x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
                 }
             }
             """;
@@ -276,7 +276,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ213:GroupBy(items, x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
+                    return System.Linq.Enumerable.{|SLQ2130:GroupBy(items, x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
                 }
             }
             """;
@@ -302,8 +302,8 @@ public class GroupByToDictionaryCountAnalyzerTests
             {
                 public static (Dictionary<int, int> ById, Dictionary<int, int> ByIdTwice) MyMethod(IEnumerable<Item> items)
                 {
-                    var byId = items.{|SLQ213:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
-                    var byIdTwice = items.{|SLQ213:GroupBy(x => x.Id * 2).ToDictionary(g => g.Key, g => g.Count())|};
+                    var byId = items.{|SLQ2130:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
+                    var byIdTwice = items.{|SLQ2130:GroupBy(x => x.Id * 2).ToDictionary(g => g.Key, g => g.Count())|};
                     return (byId, byIdTwice);
                 }
             }
@@ -620,7 +620,7 @@ public class GroupByToDictionaryCountAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ213:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
+                    return items.{|SLQ2130:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())|};
                 }
             }
             """;
