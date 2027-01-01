@@ -51,12 +51,14 @@ Otherwise the behavior of the code may change, and the analyzer will not suggest
 
 ### Redundant identity element selector
 
-This rule suggests removing `x => x` element selectors when there is an equivalent overload that does not require it.
-The rule checks `GroupBy`, `ToDictionary`, and `ToLookup` calls.
+These rules suggest removing `x => x` element selectors when there is an equivalent overload that does not require it.
+The rules check `GroupBy`, `ToDictionary`, and `ToLookup` calls.
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ1020 | `ToDictionary(a, x => x)` | `ToDictionary(a)` |
+| SLQ1020 | `GroupBy(a, x => x)` | `GroupBy(a)` |
+| SLQ1021 | `ToDictionary(a, x => x)` | `ToDictionary(a)` |
+| SLQ1022 | `ToLookup(a, x => x)` | `ToLookup(a)` |
 
 ```diff
 // Example that emits warning SLQ1020:

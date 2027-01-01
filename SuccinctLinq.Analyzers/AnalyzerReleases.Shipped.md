@@ -5,7 +5,7 @@
 Rule ID | Category | Severity | Notes
 --------|----------|----------|--------------------
 SLQ1010 | Redundancy | Warning | DistinctToHashSet
-SLQ1020 | Redundancy | Warning | IdentityElementSelector
+SLQ1020 | Redundancy | Warning | GroupByIdentityElementSelector
 SLQ1030 | Redundancy | Warning | SelectIdentity
 SLQ2010 | Simplification | Warning | SelectWithIndex
 SLQ2020 | Simplification | Warning | OrderByIdentity
