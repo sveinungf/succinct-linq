@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class SelectWithIndexAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ201",
+        id: "SLQ2010",
         title: "Select can be simplified",
         messageFormat: "Use Index() instead",
         category: "Simplification",

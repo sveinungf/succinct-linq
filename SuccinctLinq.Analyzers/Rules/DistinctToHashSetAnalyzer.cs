@@ -12,7 +12,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class DistinctToHashSetAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ101",
+        id: "SLQ1010",
         title: "Distinct call is redundant",
         messageFormat: "Remove the redundant Distinct({0}) call",
         category: "Redundancy",

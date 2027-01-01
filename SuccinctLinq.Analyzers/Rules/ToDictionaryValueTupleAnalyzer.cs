@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class ToDictionaryValueTupleAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ105",
+        id: "SLQ1041",
         title: "Redundant Key and Value selectors in ToDictionary",
         messageFormat: "Simplify to just ToDictionary({0})",
         category: "Redundancy",

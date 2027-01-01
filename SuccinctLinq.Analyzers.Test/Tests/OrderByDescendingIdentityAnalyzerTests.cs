@@ -21,7 +21,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(x => x)|};
+                    return items.{|SLQ2030:OrderByDescending(x => x)|};
                 }
             }
             """;
@@ -42,7 +42,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<string> items)
                 {
-                    return items.Where(x => x.Length > 0).{|SLQ203:OrderByDescending(x => x)|}.Select(x => x.Length);
+                    return items.Where(x => x.Length > 0).{|SLQ2030:OrderByDescending(x => x)|}.Select(x => x.Length);
                 }
             }
             """;
@@ -63,7 +63,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(x => x, StringComparer.Ordinal)|};
+                    return items.{|SLQ2030:OrderByDescending(x => x, StringComparer.Ordinal)|};
                 }
             }
             """;
@@ -89,7 +89,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ203", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2030", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 71)
                 .WithMessage("Use OrderDescending(StringComparer.Ordinal) instead"));
 
@@ -114,7 +114,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ203", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2030", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 47)
                 .WithMessage("Use OrderDescending() instead"));
 
@@ -139,7 +139,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ203", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2030", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 53)
                 .WithMessage("Use OrderDescending() instead"));
 
@@ -159,7 +159,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ203:OrderByDescending(items, x => x)|};
+                    return Enumerable.{|SLQ2030:OrderByDescending(items, x => x)|};
                 }
             }
             """;
@@ -180,7 +180,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ203:OrderByDescending(keySelector: x => x, source: items)|};
+                    return Enumerable.{|SLQ2030:OrderByDescending(keySelector: x => x, source: items)|};
                 }
             }
             """;
@@ -201,7 +201,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(comparer: StringComparer.Ordinal, keySelector: x => x)|};
+                    return items.{|SLQ2030:OrderByDescending(comparer: StringComparer.Ordinal, keySelector: x => x)|};
                 }
             }
             """;
@@ -222,7 +222,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ203:OrderByDescending(items, x => x)|};
+                    return System.Linq.Enumerable.{|SLQ2030:OrderByDescending(items, x => x)|};
                 }
             }
             """;
@@ -243,7 +243,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(x => (string)x)|};
+                    return items.{|SLQ2030:OrderByDescending(x => (string)x)|};
                 }
             }
             """;
@@ -285,7 +285,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<T> MyMethod<T>(IEnumerable<T> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(x => x)|};
+                    return items.{|SLQ2030:OrderByDescending(x => x)|};
                 }
             }
             """;
@@ -307,8 +307,8 @@ public class OrderByDescendingIdentityAnalyzerTests
                 public static (IOrderedEnumerable<string> Words, IOrderedEnumerable<int> Numbers) MyMethod(
                     IEnumerable<string> words, IEnumerable<int> numbers)
                 {
-                    var orderedWords = words.{|SLQ203:OrderByDescending(x => x)|};
-                    var orderedNumbers = numbers.{|SLQ203:OrderByDescending(x => x)|};
+                    var orderedWords = words.{|SLQ2030:OrderByDescending(x => x)|};
+                    var orderedNumbers = numbers.{|SLQ2030:OrderByDescending(x => x)|};
                     return (orderedWords, orderedNumbers);
                 }
             }
@@ -374,7 +374,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<int?> MyMethod(IEnumerable<int?> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(x => x!)|};
+                    return items.{|SLQ2030:OrderByDescending(x => x!)|};
                 }
             }
             """;
@@ -397,7 +397,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string?> MyMethod(IEnumerable<string?> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(x => x!)|};
+                    return items.{|SLQ2030:OrderByDescending(x => x!)|};
                 }
             }
             """;
@@ -420,7 +420,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<int?> MyMethod(IEnumerable<int?> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(x => x)|};
+                    return items.{|SLQ2030:OrderByDescending(x => x)|};
                 }
             }
             """;
@@ -487,7 +487,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(x => { return x; })|};
+                    return items.{|SLQ2030:OrderByDescending(x => { return x; })|};
                 }
             }
             """;
@@ -673,7 +673,7 @@ public class OrderByDescendingIdentityAnalyzerTests
             {
                 public static IOrderedEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ203:OrderByDescending(x => x)|};
+                    return items.{|SLQ2030:OrderByDescending(x => x)|};
                 }
             }
             """;

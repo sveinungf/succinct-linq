@@ -27,7 +27,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ211:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
+                    return items.{|SLQ2092:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
                 }
             }
             """;
@@ -54,7 +54,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static List<KeyValuePair<int, int>> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.Where(x => x.Id > 0).{|SLQ211:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|}.ToList();
+                    return items.Where(x => x.Id > 0).{|SLQ2092:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|}.ToList();
                 }
             }
             """;
@@ -81,7 +81,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ211:GroupBy(x => x.Id, EqualityComparer<int>.Default).ToDictionary(g => g.Key, g => g.First().Value)|};
+                    return items.{|SLQ2092:GroupBy(x => x.Id, EqualityComparer<int>.Default).ToDictionary(g => g.Key, g => g.First().Value)|};
                 }
             }
             """;
@@ -113,7 +113,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ211", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2092", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 118)
                 .WithMessage("Use DistinctBy(x => x.Id, EqualityComparer<int>.Default).ToDictionary(x => x.Id, g => g.Value) instead"));
 
@@ -144,7 +144,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ211", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2092", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 87)
                 .WithMessage("Use DistinctBy(x => x.Id).ToDictionary(x => x.Id, g => g.Value) instead"));
 
@@ -175,7 +175,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ211", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2092", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 93)
                 .WithMessage("Use DistinctBy(x => x.Id).ToDictionary(x => x.Id, g => g.Value) instead"));
 
@@ -211,7 +211,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ211", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2092", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 18, 22, 18, 94)
                 .WithMessage("Use DistinctBy(x => x.Id).ToDictionary(x => x.Id, g => g.Address.City) instead"));
 
@@ -242,7 +242,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ211", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2092", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 97)
                 .WithMessage("Use DistinctBy(x => x.Id).ToDictionary(x => x.Id, @class => @class.Value) instead"));
 
@@ -268,7 +268,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ211:GroupBy(x => x.Id, null).ToDictionary(g => g.Key, g => g.First().Value)|};
+                    return items.{|SLQ2092:GroupBy(x => x.Id, null).ToDictionary(g => g.Key, g => g.First().Value)|};
                 }
             }
             """;
@@ -295,7 +295,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return Enumerable.{|SLQ211:GroupBy(items, x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
+                    return Enumerable.{|SLQ2092:GroupBy(items, x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
                 }
             }
             """;
@@ -322,7 +322,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ211:GroupBy(items, x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
+                    return System.Linq.Enumerable.{|SLQ2092:GroupBy(items, x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
                 }
             }
             """;
@@ -349,7 +349,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return Enumerable.ToDictionary(items.{|SLQ211:GroupBy(x => x.Id), g => g.Key, g => g.First().Value)|};
+                    return Enumerable.ToDictionary(items.{|SLQ2092:GroupBy(x => x.Id), g => g.Key, g => g.First().Value)|};
                 }
             }
             """;
@@ -376,8 +376,8 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static (Dictionary<int, int> ById, Dictionary<int, int> ByIdTwice) MyMethod(IEnumerable<Item> items)
                 {
-                    var byId = items.{|SLQ211:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
-                    var byIdTwice = items.{|SLQ211:GroupBy(x => x.Id * 2).ToDictionary(g => g.Key, g => g.First().Value)|};
+                    var byId = items.{|SLQ2092:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
+                    var byIdTwice = items.{|SLQ2092:GroupBy(x => x.Id * 2).ToDictionary(g => g.Key, g => g.First().Value)|};
                     return (byId, byIdTwice);
                 }
             }
@@ -405,7 +405,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ211:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.FirstOrDefault().Value)|};
+                    return items.{|SLQ2092:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.FirstOrDefault().Value)|};
                 }
             }
             """;
@@ -432,7 +432,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ211:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value, EqualityComparer<int>.Default)|};
+                    return items.{|SLQ2092:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value, EqualityComparer<int>.Default)|};
                 }
             }
             """;
@@ -464,7 +464,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ211", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2092", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 88)
                 .WithMessage("Use DistinctBy(x => x.Id).ToDictionary(x => x.Id, g => g.Value!) instead"));
 
@@ -491,7 +491,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             {
                 public static Dictionary<int, int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ211:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
+                    return items.{|SLQ2092:GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.First().Value)|};
                 }
             }
             """;
@@ -741,7 +741,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ211", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2092", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 88)
                 .WithMessage("Use DistinctBy(x => x.Id).ToDictionary(x => x.Id, g => g!.Value) instead"));
 
@@ -777,7 +777,7 @@ public class GroupByToDictionaryFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ211", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2092", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 18, 22, 18, 95)
                 .WithMessage("Use DistinctBy(x => x.Id).ToDictionary(x => x.Id, g => g.Address!.City) instead"));
 

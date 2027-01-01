@@ -56,10 +56,25 @@ dotnet test -- --filter "FullyQualifiedName~DistinctToHashSet"
    `OrderByIdentityAnalyzer` for `OrderBy(x => x)`) in
    `SuccinctLinq.Analyzers/Rules/`, deriving `DiagnosticAnalyzer` and decorated
    with `[DiagnosticAnalyzer(LanguageNames.CSharp)]`.
-2. Assign the next available `SLQ`-prefixed rule ID. Rule IDs are grouped by
-   category: Redundancy rules start at SLQ101 and Simplification rules start
-   at SLQ201. Use the smallest unused number in the rule's category.
-   Look in `AnalyzerReleases.Shipped.md` and `AnalyzerReleases.Unshipped.md` for the last assigned rule ID in each category.
+2. Assign the next available `SLQ`-prefixed rule ID. Rule IDs have four
+   digits: the first digit is the category (`1` = Redundancy, `2` =
+   Simplification), the next two digits identify the family, and the last
+   digit identifies a variant within the family, starting at `0`. Very
+   similar rules share a family only when they detect the same method chain
+   and suggest the same replacement, differing only in how the element is
+   carried or projected — e.g. a `KeyValuePair` vs `ValueTuple` element
+   (`SLQ104x`), or a `GroupBy` element selector or a member access on the
+   first element (`SLQ206x` for `Select`, `SLQ209x` for `ToDictionary`).
+   Ascending vs descending ordering and different terminal operations get
+   separate families (e.g. `SLQ2020` vs `SLQ2030`, `SLQ2040` vs `SLQ2050`,
+   `SLQ206x` vs `SLQ209x`). If the new rule belongs to an existing family,
+   use the next unused last digit in that family (e.g. future redundant
+   `Distinct()` rules use `SLQ101x`); otherwise allocate the next family
+   number after the highest family number in the rule's category, with last
+   digit `0`. Do not reuse family numbers vacated by merging, such as
+   `105`, `207`, `208`, `210`, or `211`. Look in
+   `AnalyzerReleases.Shipped.md` and `AnalyzerReleases.Unshipped.md` for the
+   assigned rule IDs.
 3. Register the rule in `SuccinctLinq.Analyzers/AnalyzerReleases.Unshipped.md`.
 4. Reuse or extend the shared helpers in `SuccinctLinq.Analyzers/Extensions/`.
 5. Add a test class in `SuccinctLinq.Analyzers.Test/Tests/` (see below).
@@ -77,7 +92,7 @@ Do not update `README.md` when adding a new rule.
   TestContext.Current.CancellationToken;` and passes it to the runner.
 - Build the test with `AnalyzerTest.CreateContext<YourAnalyzer>()`, set
   `context.TestCode` as a raw string literal, mark expected diagnostics with
-  `{|SLQ101:Distinct()|}` markup, and return `context.RunAsync(Token)`.
+  `{|SLQ1010:Distinct()|}` markup, and return `context.RunAsync(Token)`.
 
 ## Constraints
 

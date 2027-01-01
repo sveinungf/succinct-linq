@@ -21,7 +21,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ103:Select(x => x)|};
+                    return items.{|SLQ1030:Select(x => x)|};
                 }
             }
             """;
@@ -42,7 +42,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.Where(x => x.Length > 0).{|SLQ103:Select(x => x)|};
+                    return items.Where(x => x.Length > 0).{|SLQ1030:Select(x => x)|};
                 }
             }
             """;
@@ -63,7 +63,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ103:Select(items, x => x)|};
+                    return Enumerable.{|SLQ1030:Select(items, x => x)|};
                 }
             }
             """;
@@ -84,7 +84,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ103:Select(selector: x => x, source: items)|};
+                    return Enumerable.{|SLQ1030:Select(selector: x => x, source: items)|};
                 }
             }
             """;
@@ -105,7 +105,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ103:Select(selector: x => x)|};
+                    return items.{|SLQ1030:Select(selector: x => x)|};
                 }
             }
             """;
@@ -126,7 +126,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ103:Select(items, x => x)|};
+                    return System.Linq.Enumerable.{|SLQ1030:Select(items, x => x)|};
                 }
             }
             """;
@@ -147,7 +147,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ103:Select(x => (string)x)|};
+                    return items.{|SLQ1030:Select(x => (string)x)|};
                 }
             }
             """;
@@ -189,7 +189,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<int> items)
                 {
-                    return items.{|SLQ103:Select(x => (int)(object)x)|};
+                    return items.{|SLQ1030:Select(x => (int)(object)x)|};
                 }
             }
             """;
@@ -210,7 +210,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<T> MyMethod<T>(IEnumerable<T> items) where T : struct
                 {
-                    return items.{|SLQ103:Select(x => (T)(object)x)|};
+                    return items.{|SLQ1030:Select(x => (T)(object)x)|};
                 }
             }
             """;
@@ -296,7 +296,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string?> MyMethod(IEnumerable<string?> items)
                 {
-                    return items.{|SLQ103:Select(x => x)|};
+                    return items.{|SLQ1030:Select(x => x)|};
                 }
             }
             """;
@@ -388,7 +388,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<T> MyMethod<T>(IEnumerable<T> items)
                 {
-                    return items.{|SLQ103:Select(x => x)|};
+                    return items.{|SLQ1030:Select(x => x)|};
                 }
             }
             """;
@@ -410,8 +410,8 @@ public class SelectIdentityAnalyzerTests
                 public static (IEnumerable<string> Words, IEnumerable<int> Numbers) MyMethod(
                     IEnumerable<string> words, IEnumerable<int> numbers)
                 {
-                    var selected = words.{|SLQ103:Select(x => x)|};
-                    var other = numbers.{|SLQ103:Select(x => x)|};
+                    var selected = words.{|SLQ1030:Select(x => x)|};
+                    var other = numbers.{|SLQ1030:Select(x => x)|};
                     return (selected, other);
                 }
             }
@@ -433,7 +433,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ103:Select(x => { return x; })|};
+                    return items.{|SLQ1030:Select(x => { return x; })|};
                 }
             }
             """;
@@ -498,7 +498,7 @@ public class SelectIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ103:Select((x, i) => x)|};
+                    return items.{|SLQ1030:Select((x, i) => x)|};
                 }
             }
             """;
@@ -588,7 +588,7 @@ public class SelectIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ103", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ1030", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 36)
                 .WithMessage("Remove the redundant Select(x => x) call"));
 

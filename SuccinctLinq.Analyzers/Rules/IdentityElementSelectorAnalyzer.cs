@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class IdentityElementSelectorAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ102",
+        id: "SLQ1020",
         title: "Redundant element selector",
         messageFormat: "Remove the redundant \"{0}\" selector",
         category: "Redundancy",

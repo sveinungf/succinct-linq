@@ -21,7 +21,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static string MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ204:OrderBy(x => x.Length).FirstOrDefault()|};
+                    return items.{|SLQ2040:OrderBy(x => x.Length).FirstOrDefault()|};
                 }
             }
             """;
@@ -42,7 +42,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static string MyMethod(IEnumerable<string> items)
                 {
-                    return items.Where(x => x.Length > 0).{|SLQ204:OrderBy(x => x.Length).FirstOrDefault()|};
+                    return items.Where(x => x.Length > 0).{|SLQ2040:OrderBy(x => x.Length).FirstOrDefault()|};
                 }
             }
             """;
@@ -63,7 +63,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static string MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ204:OrderBy(x => x.Length, Comparer<int>.Default).FirstOrDefault()|};
+                    return items.{|SLQ2040:OrderBy(x => x.Length, Comparer<int>.Default).FirstOrDefault()|};
                 }
             }
             """;
@@ -89,7 +89,7 @@ public class OrderByFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ204", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2040", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 84)
                 .WithMessage("Use MinBy(x => x.Length, Comparer<int>.Default) instead"));
 
@@ -114,7 +114,7 @@ public class OrderByFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ204", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2040", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 61)
                 .WithMessage("Use MinBy(x => x.Length) instead"));
 
@@ -139,7 +139,7 @@ public class OrderByFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ204", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2040", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 67)
                 .WithMessage("Use MinBy(x => x.Length) instead"));
 
@@ -159,7 +159,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static string MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ204:OrderBy(x => x.Length, null).FirstOrDefault()|};
+                    return items.{|SLQ2040:OrderBy(x => x.Length, null).FirstOrDefault()|};
                 }
             }
             """;
@@ -180,7 +180,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static string MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ204:OrderBy(items, x => x.Length).FirstOrDefault()|};
+                    return Enumerable.{|SLQ2040:OrderBy(items, x => x.Length).FirstOrDefault()|};
                 }
             }
             """;
@@ -201,7 +201,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static string MyMethod(IEnumerable<string> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ204:OrderBy(items, x => x.Length).FirstOrDefault()|};
+                    return System.Linq.Enumerable.{|SLQ2040:OrderBy(items, x => x.Length).FirstOrDefault()|};
                 }
             }
             """;
@@ -222,7 +222,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static string MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.FirstOrDefault(items.{|SLQ204:OrderBy(x => x.Length))|};
+                    return Enumerable.FirstOrDefault(items.{|SLQ2040:OrderBy(x => x.Length))|};
                 }
             }
             """;
@@ -247,7 +247,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static IMarker MyMethod(IEnumerable<IMarker> items)
                 {
-                    return items.{|SLQ204:OrderBy(x => x.GetHashCode()).FirstOrDefault()|};
+                    return items.{|SLQ2040:OrderBy(x => x.GetHashCode()).FirstOrDefault()|};
                 }
             }
             """;
@@ -270,7 +270,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static string? MyMethod(IEnumerable<string?> items)
                 {
-                    return items.{|SLQ204:OrderBy(x => x?.Length ?? 0).FirstOrDefault()|};
+                    return items.{|SLQ2040:OrderBy(x => x?.Length ?? 0).FirstOrDefault()|};
                 }
             }
             """;
@@ -291,8 +291,8 @@ public class OrderByFirstAnalyzerTests
             {
                 public static (string Shortest, string Longest) MyMethod(IEnumerable<string> items)
                 {
-                    var shortest = items.{|SLQ204:OrderBy(x => x.Length).FirstOrDefault()|};
-                    var longest = items.{|SLQ204:OrderBy(x => -x.Length).FirstOrDefault()|};
+                    var shortest = items.{|SLQ2040:OrderBy(x => x.Length).FirstOrDefault()|};
+                    var longest = items.{|SLQ2040:OrderBy(x => -x.Length).FirstOrDefault()|};
                     return (shortest, longest);
                 }
             }
@@ -361,7 +361,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static DateTime? MyMethod(IEnumerable<DateTime?> items)
                 {
-                    return items.{|SLQ204:OrderBy(x => x?.Year ?? 0).FirstOrDefault()|};
+                    return items.{|SLQ2040:OrderBy(x => x?.Year ?? 0).FirstOrDefault()|};
                 }
             }
             """;
@@ -404,7 +404,7 @@ public class OrderByFirstAnalyzerTests
                 public static T MyMethod<T>(IEnumerable<T> items)
                     where T : class
                 {
-                    return items.{|SLQ204:OrderBy(x => x.GetHashCode()).FirstOrDefault()|};
+                    return items.{|SLQ2040:OrderBy(x => x.GetHashCode()).FirstOrDefault()|};
                 }
             }
             """;
@@ -747,7 +747,7 @@ public class OrderByFirstAnalyzerTests
             {
                 public static string MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ204:OrderBy(x => x.Length).FirstOrDefault()|};
+                    return items.{|SLQ2040:OrderBy(x => x.Length).FirstOrDefault()|};
                 }
             }
             """;

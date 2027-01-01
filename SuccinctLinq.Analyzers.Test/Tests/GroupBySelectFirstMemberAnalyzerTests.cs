@@ -27,7 +27,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ208:GroupBy(x => x.Id).Select(g => g.First().Value)|};
+                    return items.{|SLQ2062:GroupBy(x => x.Id).Select(g => g.First().Value)|};
                 }
             }
             """;
@@ -54,7 +54,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static List<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.Where(x => x.Id > 0).{|SLQ208:GroupBy(x => x.Id).Select(g => g.First().Value)|}.ToList();
+                    return items.Where(x => x.Id > 0).{|SLQ2062:GroupBy(x => x.Id).Select(g => g.First().Value)|}.ToList();
                 }
             }
             """;
@@ -81,7 +81,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ208:GroupBy(x => x.Id, EqualityComparer<int>.Default).Select(g => g.First().Value)|};
+                    return items.{|SLQ2062:GroupBy(x => x.Id, EqualityComparer<int>.Default).Select(g => g.First().Value)|};
                 }
             }
             """;
@@ -113,7 +113,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ208", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2062", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 100)
                 .WithMessage("Use DistinctBy(x => x.Id, EqualityComparer<int>.Default).Select(g => g.Value) instead"));
 
@@ -144,7 +144,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ208", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2062", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 69)
                 .WithMessage("Use DistinctBy(x => x.Id).Select(g => g.Value) instead"));
 
@@ -175,7 +175,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ208", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2062", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 75)
                 .WithMessage("Use DistinctBy(x => x.Id).Select(g => g.Value) instead"));
 
@@ -211,7 +211,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ208", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2062", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 18, 22, 18, 76)
                 .WithMessage("Use DistinctBy(x => x.Id).Select(g => g.Address.City) instead"));
 
@@ -242,7 +242,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ208", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2062", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 79)
                 .WithMessage("Use DistinctBy(x => x.Id).Select(@class => @class.Value) instead"));
 
@@ -268,7 +268,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ208:GroupBy(x => x.Id, null).Select(g => g.First().Value)|};
+                    return items.{|SLQ2062:GroupBy(x => x.Id, null).Select(g => g.First().Value)|};
                 }
             }
             """;
@@ -295,7 +295,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return Enumerable.{|SLQ208:GroupBy(items, x => x.Id).Select(g => g.First().Value)|};
+                    return Enumerable.{|SLQ2062:GroupBy(items, x => x.Id).Select(g => g.First().Value)|};
                 }
             }
             """;
@@ -322,7 +322,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ208:GroupBy(items, x => x.Id).Select(g => g.First().Value)|};
+                    return System.Linq.Enumerable.{|SLQ2062:GroupBy(items, x => x.Id).Select(g => g.First().Value)|};
                 }
             }
             """;
@@ -349,7 +349,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return Enumerable.Select(items.{|SLQ208:GroupBy(x => x.Id), g => g.First().Value)|};
+                    return Enumerable.Select(items.{|SLQ2062:GroupBy(x => x.Id), g => g.First().Value)|};
                 }
             }
             """;
@@ -376,7 +376,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ208:GroupBy(x => x.Id).Select((g, i) => g.First().Value)|};
+                    return items.{|SLQ2062:GroupBy(x => x.Id).Select((g, i) => g.First().Value)|};
                 }
             }
             """;
@@ -403,8 +403,8 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static (IEnumerable<int> ById, IEnumerable<int> ByIdTwice) MyMethod(IEnumerable<Item> items)
                 {
-                    var byId = items.{|SLQ208:GroupBy(x => x.Id).Select(g => g.First().Value)|};
-                    var byIdTwice = items.{|SLQ208:GroupBy(x => x.Id * 2).Select(g => g.First().Value)|};
+                    var byId = items.{|SLQ2062:GroupBy(x => x.Id).Select(g => g.First().Value)|};
+                    var byIdTwice = items.{|SLQ2062:GroupBy(x => x.Id * 2).Select(g => g.First().Value)|};
                     return (byId, byIdTwice);
                 }
             }
@@ -432,7 +432,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ208:GroupBy(x => x.Id).Select(g => g.FirstOrDefault().Value)|};
+                    return items.{|SLQ2062:GroupBy(x => x.Id).Select(g => g.FirstOrDefault().Value)|};
                 }
             }
             """;
@@ -460,7 +460,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ208:GroupBy(x => x.Id).Select(g => g.First().Value)|};
+                    return items.{|SLQ2062:GroupBy(x => x.Id).Select(g => g.First().Value)|};
                 }
             }
             """;
@@ -600,7 +600,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ208", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2062", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 70)
                 .WithMessage("Use DistinctBy(x => x.Id).Select(g => g!.Value) instead"));
 
@@ -636,7 +636,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ208", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2062", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 18, 22, 18, 77)
                 .WithMessage("Use DistinctBy(x => x.Id).Select(g => g.Address!.City) instead"));
 
@@ -673,7 +673,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ208", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2062", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 18, 22, 19, 16)
                 .WithMessage("Use DistinctBy(x => x.Id).Select(g => g!.Address!.City) instead"));
 
@@ -704,7 +704,7 @@ public class GroupBySelectFirstMemberAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ208", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2062", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 13, 22, 13, 70)
                 .WithMessage("Use DistinctBy(x => x.Id).Select(g => g.Value!) instead"));
 

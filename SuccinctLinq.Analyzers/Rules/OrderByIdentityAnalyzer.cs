@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class OrderByIdentityAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ202",
+        id: "SLQ2020",
         title: "OrderBy can be simplified",
         messageFormat: "Use Order({0}) instead",
         category: "Simplification",

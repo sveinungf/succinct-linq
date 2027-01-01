@@ -21,7 +21,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ212:DistinctBy(x => x)|};
+                    return items.{|SLQ2120:DistinctBy(x => x)|};
                 }
             }
             """;
@@ -42,7 +42,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<int> MyMethod(IEnumerable<string> items)
                 {
-                    return items.Where(x => x.Length > 0).{|SLQ212:DistinctBy(x => x)|}.Select(x => x.Length);
+                    return items.Where(x => x.Length > 0).{|SLQ2120:DistinctBy(x => x)|}.Select(x => x.Length);
                 }
             }
             """;
@@ -68,7 +68,7 @@ public class DistinctByIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ212", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2120", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 40)
                 .WithMessage("Use Distinct() instead"));
 
@@ -88,7 +88,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ212:DistinctBy(items, x => x)|};
+                    return Enumerable.{|SLQ2120:DistinctBy(items, x => x)|};
                 }
             }
             """;
@@ -109,7 +109,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ212:DistinctBy(items, x => x)|};
+                    return System.Linq.Enumerable.{|SLQ2120:DistinctBy(items, x => x)|};
                 }
             }
             """;
@@ -130,7 +130,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return Enumerable.{|SLQ212:DistinctBy(keySelector: x => x, source: items)|};
+                    return Enumerable.{|SLQ2120:DistinctBy(keySelector: x => x, source: items)|};
                 }
             }
             """;
@@ -151,7 +151,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ212:DistinctBy(x => (string)x)|};
+                    return items.{|SLQ2120:DistinctBy(x => (string)x)|};
                 }
             }
             """;
@@ -193,7 +193,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<T> MyMethod<T>(IEnumerable<T> items)
                 {
-                    return items.{|SLQ212:DistinctBy(x => x)|};
+                    return items.{|SLQ2120:DistinctBy(x => x)|};
                 }
             }
             """;
@@ -215,8 +215,8 @@ public class DistinctByIdentityAnalyzerTests
                 public static (IEnumerable<string> Words, IEnumerable<int> Numbers) MyMethod(
                     IEnumerable<string> words, IEnumerable<int> numbers)
                 {
-                    var distinctWords = words.{|SLQ212:DistinctBy(x => x)|};
-                    var distinctNumbers = numbers.{|SLQ212:DistinctBy(x => x)|};
+                    var distinctWords = words.{|SLQ2120:DistinctBy(x => x)|};
+                    var distinctNumbers = numbers.{|SLQ2120:DistinctBy(x => x)|};
                     return (distinctWords, distinctNumbers);
                 }
             }
@@ -238,7 +238,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ212:DistinctBy(x => { return x; })|};
+                    return items.{|SLQ2120:DistinctBy(x => { return x; })|};
                 }
             }
             """;
@@ -324,7 +324,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<string> items)
                 {
-                    return items.{|SLQ212:DistinctBy(x => x, StringComparer.Ordinal)|};
+                    return items.{|SLQ2120:DistinctBy(x => x, StringComparer.Ordinal)|};
                 }
             }
             """;
@@ -350,7 +350,7 @@ public class DistinctByIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ212", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2120", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 64)
                 .WithMessage("Use Distinct(StringComparer.Ordinal) instead"));
 
@@ -375,7 +375,7 @@ public class DistinctByIdentityAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ212", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2120", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 7, 22, 7, 46)
                 .WithMessage("Use Distinct() instead"));
 
@@ -397,7 +397,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<int?> MyMethod(IEnumerable<int?> items)
                 {
-                    return items.{|SLQ212:DistinctBy(x => x!)|};
+                    return items.{|SLQ2120:DistinctBy(x => x!)|};
                 }
             }
             """;
@@ -420,7 +420,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<string?> MyMethod(IEnumerable<string?> items)
                 {
-                    return items.{|SLQ212:DistinctBy(x => x!)|};
+                    return items.{|SLQ2120:DistinctBy(x => x!)|};
                 }
             }
             """;
@@ -443,7 +443,7 @@ public class DistinctByIdentityAnalyzerTests
             {
                 public static IEnumerable<int?> MyMethod(IEnumerable<int?> items)
                 {
-                    return items.{|SLQ212:DistinctBy(x => x)|};
+                    return items.{|SLQ2120:DistinctBy(x => x)|};
                 }
             }
             """;

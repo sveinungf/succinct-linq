@@ -26,7 +26,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ207:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.First())|};
+                    return items.{|SLQ2061:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.First())|};
                 }
             }
             """;
@@ -78,7 +78,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static List<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.Where(x => x.Id > 0).{|SLQ207:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.First())|}.ToList();
+                    return items.Where(x => x.Id > 0).{|SLQ2061:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.First())|}.ToList();
                 }
             }
             """;
@@ -104,7 +104,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ207:GroupBy(x => x.Id, x => x.ToString(), EqualityComparer<int>.Default).Select(g => g.First())|};
+                    return items.{|SLQ2061:GroupBy(x => x.Id, x => x.ToString(), EqualityComparer<int>.Default).Select(g => g.First())|};
                 }
             }
             """;
@@ -135,7 +135,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ207", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2061", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 12, 113)
                 .WithMessage("Use DistinctBy(x => x.Id, EqualityComparer<int>.Default).Select(x => x.ToString()) instead"));
 
@@ -165,7 +165,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ207", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2061", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 12, 94)
                 .WithMessage("Use DistinctBy(x => x.Id, myComparer).Select(x => x.ToString()) instead"));
 
@@ -196,7 +196,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ207", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2061", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 13, 38)
                 .WithMessage("Use DistinctBy(x => x.Id, c).Select(x => x.ToString()) instead"));
 
@@ -227,7 +227,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ207", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2061", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 13, 60)
                 .WithMessage("Use DistinctBy({keySelector}).Select(x => x.ToString()) instead"));
 
@@ -268,7 +268,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ207", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2061", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 23, 22, 23, 108)
                 .WithMessage("Use DistinctBy(x => x.Id, {comparer}).Select(x => x.ToString()) instead"));
 
@@ -300,7 +300,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ207", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2061", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 14, 22, 14, 97)
                 .WithMessage("Use DistinctBy(x => x.Id).Select({elementSelector}) instead"));
 
@@ -330,7 +330,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ207", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2061", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 12, 82)
                 .WithMessage("Use DistinctBy(x => x.Id).Select(x => x.ToString()) instead"));
 
@@ -360,7 +360,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             }
             """;
         context.TestState.ExpectedDiagnostics.Add(
-            new DiagnosticResult("SLQ207", DiagnosticSeverity.Warning)
+            new DiagnosticResult("SLQ2061", DiagnosticSeverity.Warning)
                 .WithSpan("/0/Test1.cs", 12, 22, 12, 71)
                 .WithMessage("Use DistinctBy(x => x.Id) instead"));
 
@@ -385,7 +385,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ207:GroupBy(x => x.Id, x => x.ToString(), null).Select(g => g.First())|};
+                    return items.{|SLQ2061:GroupBy(x => x.Id, x => x.ToString(), null).Select(g => g.First())|};
                 }
             }
             """;
@@ -411,7 +411,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return Enumerable.{|SLQ207:GroupBy(items, x => x.Id, x => x.ToString()).Select(g => g.First())|};
+                    return Enumerable.{|SLQ2061:GroupBy(items, x => x.Id, x => x.ToString()).Select(g => g.First())|};
                 }
             }
             """;
@@ -437,7 +437,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return System.Linq.Enumerable.{|SLQ207:GroupBy(items, x => x.Id, x => x.ToString()).Select(g => g.First())|};
+                    return System.Linq.Enumerable.{|SLQ2061:GroupBy(items, x => x.Id, x => x.ToString()).Select(g => g.First())|};
                 }
             }
             """;
@@ -463,7 +463,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return Enumerable.Select(items.{|SLQ207:GroupBy(x => x.Id, x => x.ToString()), g => g.First())|};
+                    return Enumerable.Select(items.{|SLQ2061:GroupBy(x => x.Id, x => x.ToString()), g => g.First())|};
                 }
             }
             """;
@@ -489,7 +489,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ207:GroupBy(x => x.Id, x => x.ToString()).Select((g, i) => g.First())|};
+                    return items.{|SLQ2061:GroupBy(x => x.Id, x => x.ToString()).Select((g, i) => g.First())|};
                 }
             }
             """;
@@ -515,8 +515,8 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static (IEnumerable<string> ById, IEnumerable<string> ByIdTwice) MyMethod(IEnumerable<Item> items)
                 {
-                    var byId = items.{|SLQ207:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.First())|};
-                    var byIdTwice = items.{|SLQ207:GroupBy(x => x.Id * 2, x => x.ToString()).Select(g => g.First())|};
+                    var byId = items.{|SLQ2061:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.First())|};
+                    var byIdTwice = items.{|SLQ2061:GroupBy(x => x.Id * 2, x => x.ToString()).Select(g => g.First())|};
                     return (byId, byIdTwice);
                 }
             }
@@ -543,7 +543,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ207:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.FirstOrDefault())|};
+                    return items.{|SLQ2061:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.FirstOrDefault())|};
                 }
             }
             """;
@@ -570,7 +570,7 @@ public class ProjectedGroupBySelectFirstAnalyzerTests
             {
                 public static IEnumerable<string> MyMethod(IEnumerable<Item> items)
                 {
-                    return items.{|SLQ207:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.First())|};
+                    return items.{|SLQ2061:GroupBy(x => x.Id, x => x.ToString()).Select(g => g.First())|};
                 }
             }
             """;
