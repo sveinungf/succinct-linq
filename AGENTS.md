@@ -60,14 +60,19 @@ dotnet test -- --filter "FullyQualifiedName~DistinctToHashSet"
    digits: the first digit is the category (`1` = Redundancy, `2` =
    Simplification), the next two digits identify the family, and the last
    digit identifies a variant within the family, starting at `0`. Very
-   similar rules share a family only when they detect the same method chain
-   and suggest the same replacement, differing only in how the element is
-   carried or projected — e.g. a `KeyValuePair` vs `ValueTuple` element
-   (`SLQ104x`), or a `GroupBy` element selector or a member access on the
-   first element (`SLQ206x` for `Select`, `SLQ209x` for `ToDictionary`).
-   Ascending vs descending ordering and different terminal operations get
-   separate families (e.g. `SLQ2020` vs `SLQ2030`, `SLQ2040` vs `SLQ2050`,
-   `SLQ206x` vs `SLQ209x`). If the new rule belongs to an existing family,
+   similar rules share a family when they detect the same redundancy and
+   suggest the same kind of replacement, differing only in how the element
+   is carried or projected or, for single-method rules, in which method
+   is involved — e.g. a `KeyValuePair` vs `ValueTuple` element
+   (`SLQ104x`), a `GroupBy` element selector or a member access on the
+   first element (`SLQ206x` for `Select`, `SLQ209x` for `ToDictionary`),
+   or an identity element selector on `GroupBy`, `ToDictionary`, or
+   `ToLookup` (`SLQ102x`), where each rule drops the redundant `x => x`
+   element selector and keeps the key selector (and comparer, if any).
+   Ascending vs descending ordering, and chained rules whose terminal
+   operation differs and whose replacement therefore differs, get
+   separate families (e.g. `SLQ2020` vs `SLQ2030`, `SLQ2040` vs
+   `SLQ2050`, `SLQ206x` vs `SLQ209x`). If the new rule belongs to an existing family,
    use the next unused last digit in that family (e.g. future redundant
    `Distinct()` rules use `SLQ101x`); otherwise allocate the next family
    number after the highest family number in the rule's category, with last
@@ -79,7 +84,9 @@ dotnet test -- --filter "FullyQualifiedName~DistinctToHashSet"
 4. Reuse or extend the shared helpers in `SuccinctLinq.Analyzers/Extensions/`.
 5. Add a test class in `SuccinctLinq.Analyzers.Test/Tests/` (see below).
 
-Do not update `README.md` when adding a new rule.
+Do not update `README.md` when adding a new rule. When splitting or
+renumbering an existing rule, update it so it does not refer to a
+removed or repurposed rule ID.
 
 ## Test conventions
 
@@ -87,7 +94,7 @@ Do not update `README.md` when adding a new rule.
 - Test methods are named `<MethodUnderTest>_<Scenario>_<ExpectedResult>`,
   i.e. prefixed with the LINQ method the test exercises (e.g.
    `ToDictionary_IdentityElementSelector_ReportWarning` in
-   `IdentityElementSelectorAnalyzerTests`) and return `Task`.
+   `ToDictionaryIdentityElementSelectorAnalyzerTests`) and return `Task`.
 - Each test class exposes `private static CancellationToken Token =>
   TestContext.Current.CancellationToken;` and passes it to the runner.
 - Build the test with `AnalyzerTest.CreateContext<YourAnalyzer>()`, set

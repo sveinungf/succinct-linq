@@ -8,16 +8,16 @@ using System.Collections.Immutable;
 namespace SuccinctLinq.Analyzers.Rules;
 
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
-public sealed class IdentityElementSelectorAnalyzer : DiagnosticAnalyzer
+public sealed class GroupByIdentityElementSelectorAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
         id: "SLQ1020",
-        title: "Redundant element selector",
+        title: "Redundant element selector in GroupBy",
         messageFormat: "Remove the redundant \"{0}\" selector",
         category: "Redundancy",
         defaultSeverity: DiagnosticSeverity.Warning,
         isEnabledByDefault: true,
-        description: "An element selector (x => x) that simply returns the source element is redundant; using the overload without an element selector is equivalent.");
+        description: "An element selector (x => x) that simply returns the source element is redundant in a GroupBy call; using the overload without an element selector is equivalent.");
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [Descriptor];
 
@@ -33,8 +33,6 @@ public sealed class IdentityElementSelectorAnalyzer : DiagnosticAnalyzer
     private static void Analyze(OperationAnalysisContext context)
     {
         if (context.Operation is not IInvocationOperation call ||
-            !call.TargetMethod.IsToDictionaryWithElementSelectorMethod &&
-            !call.TargetMethod.IsToLookupWithElementSelectorMethod &&
             !call.TargetMethod.IsGroupByWithElementSelectorMethod ||
             !call.HasIdentitySelector(2))
         {
