@@ -23,3 +23,5 @@ Target framework: .NET 9+
 ```
 
 Note that `Index()` yields the index before the element, so the replacement may require changing the order of the tuple elements.
+
+Note that for anonymous objects, the replacement is not a drop-in: `Index()` returns a `(int Index, T Item)` tuple, not an anonymous object. Member accesses therefore need to change, e.g. `new { Value = x, Count = i }` becomes a tuple accessed as `.Item` and `.Index` instead of `.Value` and `.Count`.
