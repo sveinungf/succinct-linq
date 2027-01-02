@@ -18,5 +18,9 @@ This rule suggests removing `Distinct()` calls that are immediately followed by 
 + return items.ToHashSet();
 ```
 
-If a comparer is used, both `Distinct()` and `ToHashSet()` must use the same comparer.
-Otherwise the behavior of the code may change, and the analyzer will not suggest the replacement.
+The analyzer only reports when both calls use the default equality comparer
+(no comparer argument, `null`, or `default`) or when both use the same
+`StringComparer` member (for example, `StringComparer.Ordinal`).
+A shared custom comparer instance, such as a variable holding an
+`IEqualityComparer<T>`, is not recognized, so the analyzer will not report
+in that case even though the comparers are the same.
