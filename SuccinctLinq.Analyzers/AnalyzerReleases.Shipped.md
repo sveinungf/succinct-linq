@@ -34,5 +34,5 @@ SLQ1041 | Redundancy | Warning | ToDictionaryValueTuple
 SLQ2070 | Simplification | Warning | GroupByToDictionaryFirst
 SLQ2071 | Simplification | Warning | ProjectedGroupByToDictionaryFirst
 SLQ2072 | Simplification | Warning | GroupByToDictionaryFirstMember
-SLQ2120 | Simplification | Warning | DistinctByIdentity
+SLQ2080 | Simplification | Warning | DistinctByIdentity
 SLQ2130 | Simplification | Warning | GroupByToDictionaryCount

@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class DistinctByIdentityAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ2120",
+        id: "SLQ2080",
         title: "DistinctBy can be simplified",
         messageFormat: "Use Distinct({0}) instead",
         category: "Simplification",
