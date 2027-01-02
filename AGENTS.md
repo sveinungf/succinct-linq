@@ -65,19 +65,19 @@ dotnet test -- --filter "FullyQualifiedName~DistinctToHashSet"
    is carried or projected or, for single-method rules, in which method
    is involved — e.g. a `KeyValuePair` vs `ValueTuple` element
    (`SLQ104x`), a `GroupBy` element selector or a member access on the
-   first element (`SLQ206x` for `Select`, `SLQ209x` for `ToDictionary`),
+   first element (`SLQ206x` for `Select`, `SLQ207x` for `ToDictionary`),
    or an identity element selector on `GroupBy`, `ToDictionary`, or
    `ToLookup` (`SLQ102x`), where each rule drops the redundant `x => x`
    element selector and keeps the key selector (and comparer, if any).
    Ascending vs descending ordering, and chained rules whose terminal
    operation differs and whose replacement therefore differs, get
    separate families (e.g. `SLQ2020` vs `SLQ2030`, `SLQ2040` vs
-   `SLQ2050`, `SLQ206x` vs `SLQ209x`). If the new rule belongs to an existing family,
+   `SLQ2050`, `SLQ206x` vs `SLQ207x`). If the new rule belongs to an existing family,
    use the next unused last digit in that family (e.g. future redundant
    `Distinct()` rules use `SLQ101x`); otherwise allocate the next family
    number after the highest family number in the rule's category, with last
    digit `0`. Do not reuse family numbers vacated by merging, such as
-   `105`, `207`, `208`, `210`, or `211`. Look in
+   `105`, `208`, `210`, or `211`. Look in
    `AnalyzerReleases.Shipped.md` and `AnalyzerReleases.Unshipped.md` for the
    assigned rule IDs.
 3. Register the rule in `SuccinctLinq.Analyzers/AnalyzerReleases.Unshipped.md`.
