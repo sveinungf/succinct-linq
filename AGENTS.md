@@ -83,10 +83,38 @@ dotnet test -- --filter "FullyQualifiedName~DistinctToHashSet"
 3. Register the rule in `SuccinctLinq.Analyzers/AnalyzerReleases.Unshipped.md`.
 4. Reuse or extend the shared helpers in `SuccinctLinq.Analyzers/Extensions/`.
 5. Add a test class in `SuccinctLinq.Analyzers.Test/Tests/` (see below).
+6. Document the rule in `docs/rules/`: add the rule to the docs page
+   for its family, named `SLQ<first three digits>-<slug>.md` (e.g.
+   `docs/rules/SLQ102-identity-element-selector.md` for
+   `SLQ1020`–`SLQ1022`). Create a new family page if the rule starts a
+   new family. Put examples, target framework requirements, and
+   caveats in the family page. Do not update `README.md` when adding a
+   new rule; the README rules tables are only updated with new rules
+   when the version is being bumped (see below).
 
-Do not update `README.md` when adding a new rule. When splitting or
-renumbering an existing rule, update it so it does not refer to a
-removed or repurposed rule ID.
+When splitting or renumbering an existing rule, update the affected
+docs page(s) in `docs/rules/` so they do not refer to a removed or
+repurposed rule ID. Do not update `README.md` at that point either;
+it is updated with the new rule IDs at the next version bump.
+
+## Bumping the version
+
+When bumping the version:
+
+1. Move the rules listed in `AnalyzerReleases.Unshipped.md` into
+   `AnalyzerReleases.Shipped.md` under a heading for the new release,
+   and clear `AnalyzerReleases.Unshipped.md`.
+2. Update the version in
+   `SuccinctLinq.Analyzers/SuccinctLinq.Analyzers.csproj` and in the
+   `Directory.Packages.props` example in `README.md`.
+3. Update the rules tables in `README.md` to include the newly shipped
+   rules (and to reflect any rules that were split or renumbered since
+   the previous release), adding each rule ID as a link to its family
+   page using an absolute GitHub URL of the form
+   `https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/<family-page>.md`
+   (not a relative `docs/rules/...` path, so the link resolves in the
+   packaged README), under `### Redundancy` or
+   `### Simplification` as appropriate.
 
 ## Test conventions
 
