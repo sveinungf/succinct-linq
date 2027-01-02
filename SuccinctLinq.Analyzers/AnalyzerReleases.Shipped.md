@@ -31,8 +31,8 @@ Rule ID | Category | Severity | Notes
 --------|----------|----------|--------------------
 SLQ1040 | Redundancy | Warning | ToDictionaryKeyValuePair
 SLQ1041 | Redundancy | Warning | ToDictionaryValueTuple
-SLQ2090 | Simplification | Warning | GroupByToDictionaryFirst
-SLQ2091 | Simplification | Warning | ProjectedGroupByToDictionaryFirst
-SLQ2092 | Simplification | Warning | GroupByToDictionaryFirstMember
-SLQ2120 | Simplification | Warning | DistinctByIdentity
-SLQ2130 | Simplification | Warning | GroupByToDictionaryCount
+SLQ2070 | Simplification | Warning | GroupByToDictionaryFirst
+SLQ2071 | Simplification | Warning | ProjectedGroupByToDictionaryFirst
+SLQ2072 | Simplification | Warning | GroupByToDictionaryFirstMember
+SLQ2080 | Simplification | Warning | DistinctByIdentity
+SLQ2090 | Simplification | Warning | GroupByToDictionaryCount

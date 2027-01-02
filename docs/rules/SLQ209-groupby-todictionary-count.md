@@ -10,10 +10,10 @@ Target framework: .NET 9+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ2130 | `GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())` | `CountBy(x => x.Id).ToDictionary()` |
+| SLQ2090 | `GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count())` | `CountBy(x => x.Id).ToDictionary()` |
 
 ```diff
-// Example that emits warning SLQ2130:
+// Example that emits warning SLQ2090:
 - var counts = items.GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Count());
 
 // Suggested replacement:

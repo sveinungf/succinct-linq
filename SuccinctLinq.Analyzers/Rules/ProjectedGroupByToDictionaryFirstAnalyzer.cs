@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class ProjectedGroupByToDictionaryFirstAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ2091",
+        id: "SLQ2071",
         title: "GroupBy with element selector followed by ToDictionary of Key and First can be simplified",
         messageFormat: "Use DistinctBy({0}{1}).ToDictionary({0}{2}{3}) instead",
         category: "Simplification",

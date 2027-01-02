@@ -10,10 +10,10 @@ Target framework: .NET 6+
 
 | Rule | Before | After |
 | --- | --- | --- |
-| SLQ2120 | `DistinctBy(x => x)` | `Distinct()` |
+| SLQ2080 | `DistinctBy(x => x)` | `Distinct()` |
 
 ```diff
-// Example that emits warning SLQ2120:
+// Example that emits warning SLQ2080:
 - var unique = items.DistinctBy(x => x);
 
 // Suggested replacement:
