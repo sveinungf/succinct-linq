@@ -11,7 +11,7 @@ namespace SuccinctLinq.Analyzers.Rules;
 public sealed class GroupByToDictionaryCountAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor Descriptor = new(
-        id: "SLQ2130",
+        id: "SLQ2090",
         title: "GroupBy followed by ToDictionary of Key and Count can be simplified",
         messageFormat: "Use CountBy({0}{1}).ToDictionary({2}) instead",
         category: "Simplification",

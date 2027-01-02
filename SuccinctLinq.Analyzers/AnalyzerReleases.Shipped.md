@@ -35,4 +35,4 @@ SLQ2070 | Simplification | Warning | GroupByToDictionaryFirst
 SLQ2071 | Simplification | Warning | ProjectedGroupByToDictionaryFirst
 SLQ2072 | Simplification | Warning | GroupByToDictionaryFirstMember
 SLQ2080 | Simplification | Warning | DistinctByIdentity
-SLQ2130 | Simplification | Warning | GroupByToDictionaryCount
+SLQ2090 | Simplification | Warning | GroupByToDictionaryCount

@@ -60,4 +60,4 @@ Detailed examples and caveats for each family of rules are in the [`docs/rules/`
 | [SLQ2071](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ207-groupby-todictionary-first.md) | Use `DistinctBy().ToDictionary(...)` instead of `GroupBy` with element selector followed by `ToDictionary(g => g.Key, g => g.First())` |
 | [SLQ2072](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ207-groupby-todictionary-first.md) | Use `DistinctBy().ToDictionary(...)` instead of `GroupBy(...).ToDictionary(g => g.Key, g => g.First().<member>)` |
 | [SLQ2080](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ208-distinctby-identity.md) | Use `Distinct()` instead of `DistinctBy(x => x)` |
-| [SLQ2130](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ213-groupby-todictionary-count.md) | Use `CountBy().ToDictionary()` instead of `GroupBy(...).ToDictionary(g => g.Key, g => g.Count())` |
+| [SLQ2090](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ209-groupby-todictionary-count.md) | Use `CountBy().ToDictionary()` instead of `GroupBy(...).ToDictionary(g => g.Key, g => g.Count())` |
