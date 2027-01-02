@@ -137,7 +137,7 @@ When bumping the version:
   `ISymbol.ToDisplayString(SymbolDisplayFormat)` — check type names and
   namespaces instead of building display strings.
 - Code style is enforced at build time by `.editorconfig` and a large set of
-  analyzers (`AnalysisLevel` 10-all, `EnforceCodeStyleInBuild`).
+  analyzers (`EnforceCodeStyleInBuild`).
 
 ## CI
 
