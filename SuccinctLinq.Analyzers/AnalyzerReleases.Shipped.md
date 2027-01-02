@@ -36,3 +36,12 @@ SLQ2071 | Simplification | Warning | ProjectedGroupByToDictionaryFirst
 SLQ2072 | Simplification | Warning | GroupByToDictionaryFirstMember
 SLQ2080 | Simplification | Warning | DistinctByIdentity
 SLQ2090 | Simplification | Warning | GroupByToDictionaryCount
+
+## Release 0.4.0
+
+### New Rules
+
+Rule ID | Category | Severity | Notes
+--------|----------|----------|--------------------
+SLQ1021 | Redundancy | Warning | ToDictionaryIdentityElementSelector
+SLQ1022 | Redundancy | Warning | ToLookupIdentityElementSelector
