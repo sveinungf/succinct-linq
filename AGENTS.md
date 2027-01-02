@@ -76,8 +76,7 @@ dotnet test -- --filter "FullyQualifiedName~DistinctToHashSet"
    use the next unused last digit in that family (e.g. future redundant
    `Distinct()` rules use `SLQ101x`); otherwise allocate the next family
    number after the highest family number in the rule's category, with last
-   digit `0`. Do not reuse family numbers vacated by merging, such as
-   `105`, `210`, or `211`. Look in
+   digit `0`. Look in
    `AnalyzerReleases.Shipped.md` and `AnalyzerReleases.Unshipped.md` for the
    assigned rule IDs.
 3. Register the rule in `SuccinctLinq.Analyzers/AnalyzerReleases.Unshipped.md`.
