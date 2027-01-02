@@ -110,7 +110,10 @@ When bumping the version:
 3. Update the rules tables in `README.md` to include the newly shipped
    rules (and to reflect any rules that were split or renumbered since
    the previous release), adding each rule ID as a link to its family
-   page in `docs/rules/`, under `### Redundancy` or
+   page using an absolute GitHub URL of the form
+   `https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/<family-page>.md`
+   (not a relative `docs/rules/...` path, so the link resolves in the
+   packaged README), under `### Redundancy` or
    `### Simplification` as appropriate.
 
 ## Test conventions

@@ -30,34 +30,34 @@ Install-Package SuccinctLinq.Analyzers
 
 Every rule is enabled by default and reports as a warning. Some rules require a minimum target framework, so they might not emit any warning below it; for example, rule `SLQ2040` requires .NET 6 or later, because the suggested `MinBy(...)` replacement was introduced in .NET 6.
 
-Detailed examples and caveats for each family of rules are in `docs/rules/`.
+Detailed examples and caveats for each family of rules are in the [`docs/rules/`](https://github.com/sveinungf/succinct-linq/tree/main/docs/rules/) directory.
 
 ### Redundancy
 
 | Rule | Description |
 | --- | --- |
-| [SLQ1010](docs/rules/SLQ101-distinct-to-hashset.md) | Remove redundant `Distinct()` before `ToHashSet()` |
-| [SLQ1020](docs/rules/SLQ102-identity-element-selector.md) | Remove redundant `x => x` element selector in `GroupBy` |
-| [SLQ1021](docs/rules/SLQ102-identity-element-selector.md) | Remove redundant `x => x` element selector in `ToDictionary` |
-| [SLQ1022](docs/rules/SLQ102-identity-element-selector.md) | Remove redundant `x => x` element selector in `ToLookup` |
-| [SLQ1030](docs/rules/SLQ103-select-identity.md) | Remove redundant `Select(x => x)` |
-| [SLQ1040](docs/rules/SLQ104-todictionary-key-and-value-selectors.md) | Simplify `ToDictionary` on `KeyValuePair` sequences to the parameterless overload |
-| [SLQ1041](docs/rules/SLQ104-todictionary-key-and-value-selectors.md) | Simplify `ToDictionary` on value tuple sequences to the parameterless overload |
+| [SLQ1010](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ101-distinct-to-hashset.md) | Remove redundant `Distinct()` before `ToHashSet()` |
+| [SLQ1020](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ102-identity-element-selector.md) | Remove redundant `x => x` element selector in `GroupBy` |
+| [SLQ1021](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ102-identity-element-selector.md) | Remove redundant `x => x` element selector in `ToDictionary` |
+| [SLQ1022](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ102-identity-element-selector.md) | Remove redundant `x => x` element selector in `ToLookup` |
+| [SLQ1030](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ103-select-identity.md) | Remove redundant `Select(x => x)` |
+| [SLQ1040](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ104-todictionary-key-and-value-selectors.md) | Simplify `ToDictionary` on `KeyValuePair` sequences to the parameterless overload |
+| [SLQ1041](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ104-todictionary-key-and-value-selectors.md) | Simplify `ToDictionary` on value tuple sequences to the parameterless overload |
 
 ### Simplification
 
 | Rule | Description |
 | --- | --- |
-| [SLQ2010](docs/rules/SLQ201-select-with-index.md) | Use `Index()` instead of `Select` with index parameter |
-| [SLQ2020](docs/rules/SLQ202-orderby-identity.md) | Use `Order()` instead of `OrderBy(x => x)` |
-| [SLQ2030](docs/rules/SLQ203-orderbydescending-identity.md) | Use `OrderDescending()` instead of `OrderByDescending(x => x)` |
-| [SLQ2040](docs/rules/SLQ204-orderby-first.md) | Use `MinBy()` instead of `OrderBy(...).FirstOrDefault()` |
-| [SLQ2050](docs/rules/SLQ205-orderbydescending-first.md) | Use `MaxBy()` instead of `OrderByDescending(...).FirstOrDefault()` |
-| [SLQ2060](docs/rules/SLQ206-groupby-select-first.md) | Use `DistinctBy()` instead of `GroupBy(...).Select(g => g.First())` |
-| [SLQ2061](docs/rules/SLQ206-groupby-select-first.md) | Use `DistinctBy()` instead of `GroupBy` with element selector followed by `Select(g => g.First())` |
-| [SLQ2062](docs/rules/SLQ206-groupby-select-first.md) | Use `DistinctBy().Select(...)` instead of `GroupBy(...).Select(g => g.First().<member>)` |
-| [SLQ2090](docs/rules/SLQ209-groupby-todictionary-first.md) | Use `DistinctBy().ToDictionary(...)` instead of `GroupBy(...).ToDictionary(g => g.Key, g => g.First())` |
-| [SLQ2091](docs/rules/SLQ209-groupby-todictionary-first.md) | Use `DistinctBy().ToDictionary(...)` instead of `GroupBy` with element selector followed by `ToDictionary(g => g.Key, g => g.First())` |
-| [SLQ2092](docs/rules/SLQ209-groupby-todictionary-first.md) | Use `DistinctBy().ToDictionary(...)` instead of `GroupBy(...).ToDictionary(g => g.Key, g => g.First().<member>)` |
-| [SLQ2120](docs/rules/SLQ212-distinctby-identity.md) | Use `Distinct()` instead of `DistinctBy(x => x)` |
-| [SLQ2130](docs/rules/SLQ213-groupby-todictionary-count.md) | Use `CountBy().ToDictionary()` instead of `GroupBy(...).ToDictionary(g => g.Key, g => g.Count())` |
+| [SLQ2010](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ201-select-with-index.md) | Use `Index()` instead of `Select` with index parameter |
+| [SLQ2020](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ202-orderby-identity.md) | Use `Order()` instead of `OrderBy(x => x)` |
+| [SLQ2030](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ203-orderbydescending-identity.md) | Use `OrderDescending()` instead of `OrderByDescending(x => x)` |
+| [SLQ2040](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ204-orderby-first.md) | Use `MinBy()` instead of `OrderBy(...).FirstOrDefault()` |
+| [SLQ2050](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ205-orderbydescending-first.md) | Use `MaxBy()` instead of `OrderByDescending(...).FirstOrDefault()` |
+| [SLQ2060](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ206-groupby-select-first.md) | Use `DistinctBy()` instead of `GroupBy(...).Select(g => g.First())` |
+| [SLQ2061](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ206-groupby-select-first.md) | Use `DistinctBy()` instead of `GroupBy` with element selector followed by `Select(g => g.First())` |
+| [SLQ2062](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ206-groupby-select-first.md) | Use `DistinctBy().Select(...)` instead of `GroupBy(...).Select(g => g.First().<member>)` |
+| [SLQ2090](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ209-groupby-todictionary-first.md) | Use `DistinctBy().ToDictionary(...)` instead of `GroupBy(...).ToDictionary(g => g.Key, g => g.First())` |
+| [SLQ2091](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ209-groupby-todictionary-first.md) | Use `DistinctBy().ToDictionary(...)` instead of `GroupBy` with element selector followed by `ToDictionary(g => g.Key, g => g.First())` |
+| [SLQ2092](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ209-groupby-todictionary-first.md) | Use `DistinctBy().ToDictionary(...)` instead of `GroupBy(...).ToDictionary(g => g.Key, g => g.First().<member>)` |
+| [SLQ2120](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ212-distinctby-identity.md) | Use `Distinct()` instead of `DistinctBy(x => x)` |
+| [SLQ2130](https://github.com/sveinungf/succinct-linq/blob/main/docs/rules/SLQ213-groupby-todictionary-count.md) | Use `CountBy().ToDictionary()` instead of `GroupBy(...).ToDictionary(g => g.Key, g => g.Count())` |
